@@ -1,11 +1,9 @@
 #!/bin/bash
-# Fuso orario, default di Calamares e saluto in terminale.
 set -u
 echo "I: [SecDebDroneOS] localizzazione e benvenuto"
 
 ln -sf /usr/share/zoneinfo/Europe/Rome /etc/localtime
 echo "Europe/Rome" > /etc/timezone
-echo "I:   fuso orario Europe/Rome"
 
 LC=/etc/calamares/modules/locale.conf
 mkdir -p /etc/calamares/modules
@@ -14,11 +12,10 @@ if [ -f "$LC" ]; then
   sed -i 's/^zone:.*/zone: "Rome"/' "$LC"
   grep -q '^region:' "$LC" || echo 'region: "Europe"' >> "$LC"
   grep -q '^zone:' "$LC" || echo 'zone: "Rome"' >> "$LC"
-  echo "I:   locale.conf di Calamares aggiornato"
 else
   printf 'region: "Europe"\nzone: "Rome"\n' > "$LC"
-  echo "I:   locale.conf di Calamares creato"
 fi
+echo "I:   fuso orario e Calamares impostati"
 
 if ! grep -q 'SecDebDroneOS benvenuto' /etc/bash.bashrc 2>/dev/null; then
 cat >> /etc/bash.bashrc <<'SH'
@@ -27,8 +24,9 @@ cat >> /etc/bash.bashrc <<'SH'
 if [ -n "$PS1" ] && [ -z "${SDDO_SALUTO:-}" ]; then
     export SDDO_SALUTO=1
     printf '\n\033[1;36m  Padrone, sono al tuo servizio.\033[0m\n\n'
+    [ -r /usr/share/secdebdroneos/logo ] && { printf '\033[36m'; cat /usr/share/secdebdroneos/logo; printf '\033[0m\n'; }
 fi
 SH
-echo "I:   saluto aggiunto a /etc/bash.bashrc"
+echo "I:   saluto aggiunto"
 fi
 exit 0
