@@ -1,0 +1,25 @@
+#!/bin/bash
+# Toglie dall'elenco di rimozione di Calamares i pacchetti non installati:
+# apt davanti a un nome sconosciuto abortisce l'intero comando.
+set -u
+CONF=/etc/calamares/modules/packages.conf
+[ -f "$CONF" ] || { echo "I: [SecDebDroneOS] packages.conf assente, salto"; exit 0; }
+
+TMP=$(mktemp)
+while IFS= read -r riga; do
+  pkg=$(printf '%s\n' "$riga" | sed -n "s/^[[:space:]]*-[[:space:]]*'\([^']*\)'[[:space:]]*$/\1/p")
+  if [ -n "$pkg" ]; then
+    if dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed'; then
+      printf '%s\n' "$riga" >> "$TMP"
+    else
+      echo "I:   tolto da packages.conf (non installato): $pkg"
+    fi
+  else
+    printf '%s\n' "$riga" >> "$TMP"
+  fi
+done < "$CONF"
+
+cat "$TMP" > "$CONF"
+rm -f "$TMP"
+echo "I: [SecDebDroneOS] packages.conf ripulito"
+exit 0

@@ -9,7 +9,7 @@ lb config noauto \
     --binary-images      iso-hybrid \
     --mode               debian \
     --system             live \
-    --apt-indices        false \
+    --apt-indices        true \
     --apt-recommends     true \
     --backports          false \
     --security           true \
