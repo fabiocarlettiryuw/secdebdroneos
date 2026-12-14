@@ -18,7 +18,7 @@ Si avvia come **live**, con utente `pilot` senza password, oppure si installa su
 
 ## Perché esiste
 
-Chi lavora sui droni sta a cavallo di due mondi che raramente si parlano. Da una parte la telemetria, i log di volo, i firmware dei flight controller. Dall'altra le reti, i protocolli e la loro sicurezza.
+Chi lavora sui droni sta a cavallo di due mondi che raramente si parlano. Da una parte la telemetria, i log di volo, i firmware dei flight controller. Dall'altra le reti, i protocolli e la loro sicurezza, il mercato dei droni cresce sia in italia che all'estero.
 
 I due mondi si toccano più di quanto sembri. MAVLink nasce senza autenticazione né cifratura. I collegamenti radio viaggiano in chiaro. Le stazioni di terra girano spesso su macchine condivise con tutto il resto del lavoro, con le porte seriali aperte a chiunque passi di lì. Un incidente di volo e un incidente di sicurezza, davanti a un log, si somigliano parecchio.
 
@@ -28,15 +28,15 @@ SecDebDroneOS mette gli strumenti dei due mondi sulla stessa chiavetta: leggere 
 
 - A chi opera con i droni e vuole un ambiente già pronto per collegarsi, diagnosticare e aggiornare in campo
 - A chi analizza un volo dopo che qualcosa è andato storto, e ha bisogno sia dei log sia del traffico
-- A chi tiene corsi e ha bisogno che venti persone partano dallo stesso identico sistema
+- A chi tiene corsi e ha bisogno che nei portatatili le persone partano dallo stesso identico sistema
 - A chi studia la sicurezza dei protocolli UAV e preferisce un ambiente effimero a una macchina sporca
 
 Gli strumenti di analisi di rete inclusi vanno usati su sistemi propri o su sistemi per i quali si è ricevuta un'autorizzazione scritta. La distribuzione non cambia questo principio, lo dà per scontato.
 
 ## Caratteristiche
 
-- Debian 13 "trixie", kernel e firmware non liberi inclusi
-- Desktop XFCE, lingua italiana, tastiera `it`, fuso orario `Europe/Rome`
+- Debian 13, kernel e firmware non liberi inclusi
+- Desktop XFCE leggero, lingua italiana, tastiera `it`, fuso orario `Europe/Rome`
 - Avvio UEFI con Secure Boot (shim firmato) e avvio BIOS legacy
 - Installatore grafico Calamares
 - Regole udev per i flight controller più diffusi
@@ -94,9 +94,9 @@ L'utente `pilot` è già nel gruppo `dialout`, quindi le porte seriali sono acce
 
 ## Requisiti
 
-**Per usare la live:** 4 GB di RAM, avvio da USB o da VM. Per la simulazione SITL servono almeno 8 GB e qualche core.
+**Per usare la live:** 6 GB di RAM, avvio da USB o da VM. Per la simulazione SITL servono almeno 8 GB e qualche core.
 
-**Per costruire l'immagine:** Debian o Ubuntu con Docker, 25 GB liberi, una connessione decente. La prima build scarica circa 2,5 GB di pacchetti; le successive usano la cache.
+**Per costruire l'immagine:** Debian con Docker, 25 GB liberi, una connessione decente. La prima build scarica circa 2,5 GB di pacchetti; le successive usano la cache.
 
 ## Come si costruisce
 
@@ -126,7 +126,7 @@ Il file `config.env` raccoglie nome, versione, utente e mirror: modificare quell
 
 - PlotJuggler non è pacchettizzato in Debian 13: va installato a mano come AppImage.
 - FlightPlot non viene scaricato dagli hook, il progetto non pubblica più un `.jar` pronto.
-- Il tema Plymouth mostra il logo della distro ma conserva ancora lo sfondo di Debian.
+- Il ramo stable di DebIan non ha repository con alcuni programmi orientati ai droni. 
 - L'immagine supera i 2 GB, quindi nelle release di GitHub arriva divisa in parti.
 
 Per ricomporre un'immagine divisa:
@@ -136,7 +136,7 @@ Per ricomporre un'immagine divisa:
 
 ## In programma per la 0.2.0
 
-Strumenti SDR e radiofrequenza, tema Plymouth completo, branding di Calamares, riduzione del peso dell'immagine, PlotJuggler incluso, action riferite per digest.
+Debian Testing con driver più aggiornati, strumenti SDR e radiofrequenza, tema Plymouth completo, branding di Calamares, riduzione del peso dell'immagine, PlotJuggler incluso, action riferite per digest maggiori strumenti di cybersecurity e tool di digital forensic.
 
 ## Licenza
 
