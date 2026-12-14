@@ -7,7 +7,7 @@ LB_IMAGE_TYPE="iso-hybrid"
 LB_BINARY_FILESYSTEM="fat32"
 
 # Set apt/aptitude generic indices
-LB_APT_INDICES="false"
+LB_APT_INDICES="true"
 
 # Set boot parameters
 LB_BOOTAPPEND_LIVE="boot=live components quiet splash username=pilot hostname=secdebdroneos locales=it_IT.UTF-8 timezone=Europe/Rome keyboard-layouts=it noeject"
@@ -74,10 +74,10 @@ LB_HDD_PARTITION_START=""
 LB_ISO_APPLICATION="SecDebDroneOS"
 
 # Set iso preparer
-LB_ISO_PREPARER="Fabio; https://github.com/CAMBIAMI/secdebdroneos"
+LB_ISO_PREPARER="Fabio; https://github.com/fabiocarlettiryuw/secdebdroneos"
 
 # Set iso publisher
-LB_ISO_PUBLISHER="Fabio; https://github.com/CAMBIAMI/secdebdroneos"
+LB_ISO_PUBLISHER="Fabio; https://github.com/fabiocarlettiryuw/secdebdroneos"
 
 # Set iso volume (max 32 chars)
 LB_ISO_VOLUME="SECDEBDRONEOS"
