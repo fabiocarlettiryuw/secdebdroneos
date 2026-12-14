@@ -4,7 +4,7 @@
   <img src="docs/banner.png" alt="SecDebDroneOS" width="100%">
 </p>
 
-Distribuzione GNU/Linux live basata su **Debian 13 "trixie"**, orientata al lavoro con droni e sistemi UAV: analisi dei log di volo, simulazione SITL, collegamento ai flight controller, strumenti di rete e di sicurezza.
+Distribuzione GNU/Linux live basata su **Debian 13 "trixie"**, ideata da Fabio Carletti aka Ryuw orientata al lavoro con droni e sistemi UAV: analisi dei log di volo, simulazione SITL, collegamento ai flight controller, strumenti di rete e di sicurezza.
 
 **Versione:** 0.1.0 "Icarus" — architettura `amd64`
 
