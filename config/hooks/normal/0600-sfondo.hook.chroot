@@ -1,0 +1,52 @@
+#!/bin/bash
+# Su Debian XFCE prende l'immagine dall'alternativa desktop-background,
+# non dall'XML di xfconf: e' quella la leva giusta.
+set -u
+echo "I: [SecDebDroneOS] sfondo"
+SVG=/usr/share/backgrounds/secdebdroneos.svg
+PNG=/usr/share/backgrounds/secdebdroneos-1920x1080.png
+if [ -f "$SVG" ] && command -v rsvg-convert >/dev/null 2>&1; then
+  rsvg-convert -w 1920 -h 1080 -o "$PNG" "$SVG" || echo "W: conversione fallita"
+fi
+if [ ! -f "$PNG" ]; then echo "W: [SecDebDroneOS] sfondo non generato"; exit 0; fi
+echo "I:   PNG $(stat -c%s "$PNG") byte"
+
+update-alternatives --install /usr/share/images/desktop-base/desktop-background \
+  desktop-background "$PNG" 150 || echo "W: alternativa non registrata"
+update-alternatives --set desktop-background "$PNG" || true
+
+cat > /usr/local/bin/sddo-sfondo <<'SH'
+#!/bin/sh
+IMG=/usr/share/backgrounds/secdebdroneos-1920x1080.png
+[ -f "$IMG" ] || exit 0
+applica() {
+  for P in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$'); do
+    xfconf-query -c xfce4-desktop -p "$P" -s "$IMG" 2>/dev/null
+  done
+  for M in $(xrandr --listmonitors 2>/dev/null | awk 'NR>1 {print $NF}'); do
+    B="/backdrop/screen0/monitor$M/workspace0"
+    xfconf-query -c xfce4-desktop -p "$B/last-image" -n -t string -s "$IMG" 2>/dev/null
+    xfconf-query -c xfce4-desktop -p "$B/last-image" -s "$IMG" 2>/dev/null
+    xfconf-query -c xfce4-desktop -p "$B/image-style" -n -t int -s 5 2>/dev/null
+  done
+}
+N=0
+while [ $N -lt 6 ]; do sleep 2; applica; N=$((N+1)); done
+SH
+chmod +x /usr/local/bin/sddo-sfondo
+mkdir -p /etc/xdg/autostart
+cat > /etc/xdg/autostart/sddo-sfondo.desktop <<'DESK'
+[Desktop Entry]
+Type=Application
+Name=SecDebDroneOS wallpaper
+Exec=/usr/local/bin/sddo-sfondo
+OnlyShowIn=XFCE;
+NoDisplay=true
+DESK
+
+if [ -f /etc/lightdm/lightdm-gtk-greeter.conf ]; then
+  grep -q '^\[greeter\]' /etc/lightdm/lightdm-gtk-greeter.conf || echo '[greeter]' >> /etc/lightdm/lightdm-gtk-greeter.conf
+  sed -i '/^background=/d' /etc/lightdm/lightdm-gtk-greeter.conf
+  sed -i "/^\[greeter\]/a background=$PNG" /etc/lightdm/lightdm-gtk-greeter.conf
+fi
+exit 0

@@ -1,0 +1,32 @@
+#!/bin/bash
+set -u
+echo "I: [SecDebDroneOS] SSH presente ma disattivato di default"
+systemctl disable ssh.service 2>/dev/null || true
+systemctl disable ssh.socket  2>/dev/null || true
+rm -f /etc/ssh/ssh_host_*
+mkdir -p /etc/ssh/sshd_config.d
+cat > /etc/ssh/sshd_config.d/10-secdebdroneos.conf <<'CONF'
+PermitRootLogin no
+PermitEmptyPasswords no
+MaxAuthTries 3
+LoginGraceTime 30
+CONF
+cat > /usr/local/bin/sddo-ssh-enable <<'SH'
+#!/bin/bash
+U="${SUDO_USER:-$USER}"
+STATO="$(sudo passwd -S "$U" 2>/dev/null | awk '{print $2}')"
+if [ "$STATO" != "P" ]; then
+  echo "L'utente $U non ha una password: SSH non va attivato cosi'."
+  sudo passwd "$U" || exit 1
+fi
+sudo ssh-keygen -A
+sudo systemctl start ssh || exit 1
+echo
+echo "SSH attivo su:"
+ip -4 -o addr show scope global | awk '{print "  " $2 "  " $4}'
+echo
+echo "Impronte delle chiavi host (verificale al primo collegamento):"
+for K in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$K"; done
+SH
+chmod +x /usr/local/bin/sddo-ssh-enable
+exit 0

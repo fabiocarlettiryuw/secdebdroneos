@@ -1,0 +1,20 @@
+#!/bin/bash
+# Locale italiana, tastiera it, gruppi per accesso seriale.
+set -u
+echo "I: [SecDebDroneOS] configurazione sistema"
+sed -i 's/^# *\(it_IT.UTF-8\)/\1/; s/^# *\(en_US.UTF-8\)/\1/' /etc/locale.gen || true
+locale-gen || true
+echo 'LANG=it_IT.UTF-8' > /etc/default/locale
+sed -i 's/^XKBLAYOUT=.*/XKBLAYOUT="it"/' /etc/default/keyboard || true
+if [ -f /etc/default/gpsd ]; then
+  sed -i 's/^START_DAEMON=.*/START_DAEMON="false"/' /etc/default/gpsd || true
+  sed -i 's#^DEVICES=.*#DEVICES=""#'               /etc/default/gpsd || true
+  sed -i 's/^GPSD_OPTIONS=.*/GPSD_OPTIONS="-n"/'   /etc/default/gpsd || true
+fi
+systemctl disable gpsd.socket 2>/dev/null || true
+mkdir -p /etc/live/config.conf.d
+echo 'LIVE_USER_DEFAULT_GROUPS="audio cdrom dip floppy video netdev powerdev scanner bluetooth dialout plugdev"' \
+  > /etc/live/config.conf.d/20-secdebdroneos-groups.conf
+echo "wireshark-common wireshark-common/install-setuid boolean true" | debconf-set-selections || true
+dpkg-reconfigure -f noninteractive wireshark-common 2>/dev/null || true
+exit 0

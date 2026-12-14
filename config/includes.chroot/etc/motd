@@ -1,0 +1,7 @@
+
+  SecDebDroneOS 0.1.0 "Icarus"
+  GNU/Linux per operazioni con droni - base Debian trixie
+
+  Verifica ambiente:  sddo-check
+  Documentazione:     https://github.com/CAMBIAMI/secdebdroneos
+

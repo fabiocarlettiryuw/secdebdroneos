@@ -1,0 +1,53 @@
+name: Costruisci ISO
+
+# Solo manuale: la build dura un'ora e consuma minuti CI.
+on:
+  workflow_dispatch:
+    inputs:
+      versione:
+        description: "Versione da costruire"
+        required: false
+        default: "0.1.0"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Preleva il codice
+        uses: actions/checkout@v4
+
+      - name: Libera spazio sul runner
+        run: |
+          echo "--- prima ---"; df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /usr/local/share/boost /opt/hostedtoolcache || true
+          sudo apt-get clean
+          echo "--- dopo ---"; df -h /
+
+      - name: Costruisci l'immagine
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Checksum e divisione
+        run: |
+          ISO=$(ls -1 *.iso | head -1)
+          echo "immagine: ${ISO} ($(du -h "${ISO}" | cut -f1))"
+          sha256sum "${ISO}" > "${ISO}.sha256"
+          split -b 1900M -d "${ISO}" "${ISO}.part"
+          ls -lh "${ISO}".part* "${ISO}.sha256"
+
+      - name: Carica i pezzi
+        uses: actions/upload-artifact@v4
+        with:
+          name: secdebdroneos-iso
+          path: |
+            *.iso.part*
+            *.sha256
+          retention-days: 7
+          if-no-files-found: error

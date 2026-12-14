@@ -1,0 +1,15 @@
+#!/bin/bash
+set -u
+echo "I: [SecDebDroneOS] branding installer"
+for D in /usr/share/applications/*.desktop; do
+  [ -f "$D" ] || continue
+  grep -qi calamares "$D" || continue
+  sed -i '/^Name\[/d; /^Comment\[/d' "$D"
+  sed -i 's/^Name=.*/Name=Installa SecDebDroneOS/' "$D"
+  sed -i 's/^Comment=.*/Comment=Installa SecDebDroneOS sul disco/' "$D"
+  mkdir -p /etc/skel/Desktop
+  cp -f "$D" /etc/skel/Desktop/
+  echo "I:   $(basename "$D")"
+done
+chmod +x /etc/skel/Desktop/*.desktop 2>/dev/null || true
+exit 0

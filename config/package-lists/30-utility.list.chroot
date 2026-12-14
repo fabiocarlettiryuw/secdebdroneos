@@ -1,0 +1,16 @@
+# --- applicazioni richieste ---
+vlc
+openssh-server
+nmap
+rkhunter
+gparted
+libreoffice
+audacity
+librsvg2-bin
+# --- UAV: firmware, bus, geodati ---
+dfu-util
+openocd
+can-utils
+gpsbabel
+gdal-bin
+i2c-tools

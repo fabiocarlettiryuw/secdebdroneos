@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#0a1016"/>
+<g stroke="#1b3a44" stroke-width="2.2" fill="none" opacity="0.85">
+<path d="M0 796 C 254 762, 424 824, 678 793 S 1158 711, 1412 748 S 1724 813, 1920 782"/>
+<path d="M0 847 C 254 813, 424 875, 678 844 S 1158 762, 1412 799 S 1724 864, 1920 833"/>
+<path d="M0 898 C 254 864, 424 926, 678 895 S 1158 813, 1412 850 S 1724 915, 1920 884"/>
+<path d="M0 949 C 254 915, 424 977, 678 946 S 1158 864, 1412 901 S 1724 966, 1920 935"/>
+<path d="M0 1000 C 254 966, 424 1028, 678 997 S 1158 915, 1412 952 S 1724 1017, 1920 986"/>
+<path d="M0 1051 C 254 1017, 424 1079, 678 1048 S 1158 966, 1412 1003 S 1724 1068, 1920 1037"/>
+</g>
+<g stroke="#15323c" stroke-width="1.7" fill="none" opacity="0.5">
+<circle cx="1280" cy="430" r="198"/><circle cx="1280" cy="430" r="299"/><circle cx="1280" cy="430" r="401"/><circle cx="1280" cy="430" r="503"/>
+</g>
+<g stroke="#17707f" stroke-width="3" fill="none">
+<line x1="1156" y1="306" x2="1404" y2="554"/><line x1="1404" y1="306" x2="1156" y2="554"/>
+<circle cx="1156" cy="306" r="74"/><circle cx="1404" cy="306" r="74"/><circle cx="1156" cy="554" r="74"/><circle cx="1404" cy="554" r="74"/>
+<rect x="1240" y="390" width="80" height="80" rx="10"/>
+</g>
+<g stroke="#2aa7ad" stroke-width="4.5" fill="none" stroke-linecap="round">
+<path d="M1100 288 A 74 74 0 0 1 1202 277"/>
+<path d="M1348 288 A 74 74 0 0 1 1450 277"/>
+<path d="M1100 536 A 74 74 0 0 1 1202 525"/>
+<path d="M1348 536 A 74 74 0 0 1 1450 525"/>
+</g>
+<circle cx="1280" cy="430" r="10" fill="#d08a2c"/>
+<g stroke="#2aa7ad" stroke-width="3">
+<line x1="1280" y1="102" x2="1280" y2="147"/><line x1="1280" y1="713" x2="1280" y2="758"/>
+<line x1="952" y1="430" x2="997" y2="430"/><line x1="1563" y1="430" x2="1608" y2="430"/>
+</g>
+<g fill="#13262e">
+<rect x="113" y="130" width="8" height="8"/><rect x="198" y="130" width="8" height="8"/><rect x="283" y="130" width="8" height="8"/>
+<rect x="113" y="215" width="8" height="8"/><rect x="198" y="215" width="8" height="8"/><rect x="283" y="215" width="8" height="8"/>
+<rect x="113" y="300" width="8" height="8"/><rect x="198" y="300" width="8" height="8"/><rect x="283" y="300" width="8" height="8"/>
+</g>
+<text x="113" y="890" font-family="DejaVu Sans" font-size="96" font-weight="bold" fill="#e8f1f2">SecDebDroneOS</text>
+<rect x="113" y="916" width="147" height="4" fill="#d08a2c"/>
+<text x="118" y="958" font-family="DejaVu Sans" font-size="34" fill="#4e8e97" letter-spacing="6">0.1.0 · ICARUS · DEBIAN 13</text>
+</svg>

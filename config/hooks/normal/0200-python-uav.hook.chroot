@@ -1,0 +1,15 @@
+#!/bin/bash
+# MAVProxy in venv isolato: Debian 13 applica PEP 668 e vieta
+# l'installazione pip nei site-packages di sistema.
+set -u
+echo "I: [SecDebDroneOS] venv Python per toolchain UAV"
+VENV=/opt/uav-venv
+python3 -m venv --system-site-packages "$VENV" || { echo "W: venv fallito"; exit 0; }
+"$VENV/bin/pip" install --no-cache-dir --upgrade pip setuptools wheel || true
+"$VENV/bin/pip" install --no-cache-dir pymavlink MAVProxy pyserial dronecan \
+  || echo "W: [SecDebDroneOS] alcuni pacchetti pip non installati"
+mkdir -p /usr/local/bin
+for CMD in mavproxy.py mavlogdump.py mavgraph.py mavparms.py mavextract.py; do
+  [ -x "$VENV/bin/$CMD" ] && ln -sf "$VENV/bin/$CMD" "/usr/local/bin/$CMD"
+done
+exit 0

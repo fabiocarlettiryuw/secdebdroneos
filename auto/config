@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+. "$(dirname "$0")/../config.env"
+
+lb config noauto \
+    --distribution       "${DEBIAN_SUITE}" \
+    --architecture       "${ARCH}" \
+    --archive-areas      "main contrib non-free non-free-firmware" \
+    --binary-images      iso-hybrid \
+    --mode               debian \
+    --system             live \
+    --apt-indices        false \
+    --apt-recommends     true \
+    --backports          false \
+    --security           true \
+    --updates            true \
+    --firmware-binary    true \
+    --firmware-chroot    true \
+    --memtest            none \
+    --debian-installer   none \
+    --win32-loader       false \
+    --mirror-bootstrap   "${DEBIAN_MIRROR}" \
+    --mirror-chroot      "${DEBIAN_MIRROR}" \
+    --mirror-binary      "${DEBIAN_MIRROR}" \
+    --iso-application    "${DISTRO_NAME}" \
+    --iso-volume         "SECDEBDRONEOS" \
+    --iso-preparer       "${DISTRO_MAINTAINER}; ${DISTRO_HOME}" \
+    --iso-publisher      "${DISTRO_MAINTAINER}; ${DISTRO_HOME}" \
+    --image-name         "${DISTRO_SLUG}-${DISTRO_VERSION}" \
+    --bootappend-live    "boot=live components quiet splash username=${LIVE_USER} hostname=${LIVE_HOSTNAME} locales=it_IT.UTF-8 timezone=Europe/Rome keyboard-layouts=it noeject" \
+    "${@}"

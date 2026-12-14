@@ -1,0 +1,34 @@
+#!/bin/bash
+# FlightPlot: grafici dei log PX4 e ArduPilot. Best-effort.
+set -u
+echo "I: [SecDebDroneOS] FlightPlot"
+DEST=/opt/flightplot
+mkdir -p "$DEST"
+URL=$(wget -qO- --timeout=30 https://api.github.com/repos/PX4/FlightPlot/releases/latest 2>/dev/null \
+      | grep -o 'https://[^"]*\.jar' | head -1)
+OK=0
+if [ -n "${URL:-}" ] && wget -q --timeout=90 -O "$DEST/FlightPlot.jar" "$URL"; then
+  if [ "$(stat -c%s "$DEST/FlightPlot.jar")" -gt 1000000 ]; then OK=1; fi
+fi
+if [ "$OK" = "1" ]; then
+  cat > /usr/local/bin/flightplot <<'SH'
+#!/bin/sh
+exec java -jar /opt/flightplot/FlightPlot.jar "$@"
+SH
+  chmod +x /usr/local/bin/flightplot
+  cat > /usr/share/applications/flightplot.desktop <<'DESK'
+[Desktop Entry]
+Type=Application
+Name=FlightPlot
+Comment=Analisi grafica dei log di volo PX4 e ArduPilot
+Exec=/usr/local/bin/flightplot
+Icon=utilities-system-monitor
+Terminal=false
+Categories=Science;Engineering;
+DESK
+  echo "I: [SecDebDroneOS]   FlightPlot incluso"
+else
+  rm -f "$DEST/FlightPlot.jar"
+  echo "W: [SecDebDroneOS]   FlightPlot NON scaricato"
+fi
+exit 0

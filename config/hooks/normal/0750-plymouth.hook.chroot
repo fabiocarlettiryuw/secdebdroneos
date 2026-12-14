@@ -1,0 +1,29 @@
+#!/bin/bash
+# Tema di avvio: clona un tema Plymouth esistente e ne sostituisce il logo.
+set -u
+echo "I: [SecDebDroneOS] tema Plymouth"
+LOGO=/usr/share/backgrounds/sddo-plymouth-logo.png
+if ! command -v plymouth-set-default-theme >/dev/null 2>&1; then echo "W: plymouth assente"; exit 0; fi
+if [ ! -f "$LOGO" ]; then echo "W: logo assente"; exit 0; fi
+BASE=""
+for T in spinfinity spinner glow bgrt two-step; do
+  if [ -d "/usr/share/plymouth/themes/$T" ]; then BASE="$T"; break; fi
+done
+if [ -z "$BASE" ]; then echo "W: nessun tema base disponibile"; exit 0; fi
+rm -rf /usr/share/plymouth/themes/secdebdroneos
+cp -a "/usr/share/plymouth/themes/$BASE" /usr/share/plymouth/themes/secdebdroneos
+cd /usr/share/plymouth/themes/secdebdroneos || exit 0
+[ -f "$BASE.plymouth" ] && mv "$BASE.plymouth" secdebdroneos.plymouth
+sed -i "s|/usr/share/plymouth/themes/$BASE|/usr/share/plymouth/themes/secdebdroneos|g" secdebdroneos.plymouth
+sed -i "s/^Name=.*/Name=SecDebDroneOS/" secdebdroneos.plymouth
+sed -i "s/^Description=.*/Description=Avvio di SecDebDroneOS/" secdebdroneos.plymouth
+for IMG in watermark.png header-image.png logo.png; do
+  [ -f "$IMG" ] && cp -f "$LOGO" "$IMG"
+done
+[ -f watermark.png ] || cp -f "$LOGO" watermark.png
+grep -q '^Watermark' secdebdroneos.plymouth || \
+  echo "Watermark=/usr/share/plymouth/themes/secdebdroneos/watermark.png" >> secdebdroneos.plymouth
+plymouth-set-default-theme secdebdroneos || echo "W: set-default-theme fallito"
+update-initramfs -u || true
+echo "I:   tema creato dalla base '$BASE'"
+exit 0

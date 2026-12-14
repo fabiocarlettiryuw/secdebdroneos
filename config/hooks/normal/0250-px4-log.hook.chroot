@@ -1,0 +1,12 @@
+#!/bin/bash
+# pyulog: lettura e conversione dei log di volo PX4 (.ulg)
+set -u
+echo "I: [SecDebDroneOS] analisi log PX4"
+VENV=/opt/uav-venv
+if [ ! -x "$VENV/bin/pip" ]; then echo "W: venv assente"; exit 0; fi
+"$VENV/bin/pip" install --no-cache-dir pyulog || echo "W: pyulog non installato"
+mkdir -p /usr/local/bin
+for CMD in ulog_info ulog2csv ulog_params ulog_messages ulog_extract_gps_dump; do
+  [ -x "$VENV/bin/$CMD" ] && ln -sf "$VENV/bin/$CMD" "/usr/local/bin/$CMD"
+done
+exit 0

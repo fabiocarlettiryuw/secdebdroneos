@@ -1,0 +1,12 @@
+# ============================================================
+#  SecDebDroneOS - porte seriali dei flight controller
+#  Device riconosciuti -> gruppo dialout, 0660
+# ============================================================
+SUBSYSTEM=="tty", ATTRS{idVendor}=="26ac", MODE="0660", GROUP="dialout", SYMLINK+="pixhawk"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1209", MODE="0660", GROUP="dialout", SYMLINK+="ardupilot"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2dae", MODE="0660", GROUP="dialout", SYMLINK+="cubepilot"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", MODE="0660", GROUP="dialout"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", MODE="0660", GROUP="dialout", SYMLINK+="sikradio"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", MODE="0660", GROUP="dialout"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", MODE="0660", GROUP="dialout"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0660", GROUP="plugdev"

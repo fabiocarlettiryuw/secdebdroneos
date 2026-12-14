@@ -1,0 +1,34 @@
+#!/bin/bash
+# Il tema GRUB usa desktop-image "../splash.png": e' quel file che va
+# sostituito, non il background_image. Casco e scritta Debian sono dentro.
+set -u
+echo "I: [SecDebDroneOS] splash e identita del bootloader"
+if [ -d binary ]; then B=binary
+elif [ -d boot ] || [ -d isolinux ]; then B=.
+else echo "W: albero binary non trovato"; exit 0; fi
+
+if [ -d "$B/.disk" ]; then
+  printf 'SecDebDroneOS 0.1.0 "Icarus" - amd64 LIVE\n' > "$B/.disk/info"
+  echo "I:   .disk/info riscritto"
+fi
+
+G="$B/boot/grub/sddo-splash.png"
+if [ -f "$G" ]; then
+  cp -f "$G" "$B/boot/grub/splash.png"
+  echo "I:   boot/grub/splash.png sostituito"
+else
+  echo "W:   sddo-splash.png mancante"
+fi
+
+I="$B/isolinux/sddo-splash.png"
+if [ -f "$I" ]; then
+  cp -f "$I" "$B/isolinux/splash.png"; echo "I:   isolinux/splash.png sostituito"
+elif [ -f "$G" ] && [ -d "$B/isolinux" ]; then
+  cp -f "$G" "$B/isolinux/splash.png"; echo "I:   isolinux/splash.png sostituito (da grub)"
+fi
+
+for CFG in "$B"/boot/grub/grub.cfg "$B"/boot/grub/config.cfg "$B"/boot/grub/loopback.cfg; do
+  [ -f "$CFG" ] || continue
+  sed -i 's|background_image /boot/grub/sddo-splash.png|background_image /boot/grub/splash.png|' "$CFG"
+done
+exit 0

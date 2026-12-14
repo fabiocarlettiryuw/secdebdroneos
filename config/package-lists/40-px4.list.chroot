@@ -1,0 +1,7 @@
+# --- PX4: analisi log e prerequisiti per la compilazione di SITL ---
+cmake
+ninja-build
+python3-jinja2
+python3-toml
+python3-jsonschema
+default-jre

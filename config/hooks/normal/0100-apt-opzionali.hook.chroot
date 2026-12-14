@@ -1,0 +1,23 @@
+#!/bin/bash
+# Pacchetti non garantiti in Debian stable: tentati uno per uno,
+# un fallimento NON ferma il build.
+set -u
+echo "I: [SecDebDroneOS] pacchetti APT opzionali"
+OPZIONALI=(
+  python3-pymavlink
+  mavproxy
+  python3-opencv
+  gpredict
+  plotjuggler
+  stlink-tools
+  gpscorrelate
+  viking
+)
+for PKG in "${OPZIONALI[@]}"; do
+  if apt-get install -y --no-install-recommends "$PKG" 2>/dev/null; then
+    echo "I: [SecDebDroneOS]   + ${PKG}"
+  else
+    echo "W: [SecDebDroneOS]   - ${PKG} non disponibile, salto"
+  fi
+done
+exit 0

@@ -1,0 +1,13 @@
+#!/bin/bash
+set -u
+echo "I: [SecDebDroneOS] identita e localizzazione del sistema live"
+mkdir -p /etc/live/config.conf.d
+cat > /etc/live/config.conf.d/10-secdebdroneos-user.conf <<'CONF'
+LIVE_USERNAME="pilot"
+LIVE_USER_FULLNAME="SecDebDroneOS pilot"
+LIVE_HOSTNAME="secdebdroneos"
+LIVE_LOCALES="it_IT.UTF-8"
+LIVE_TIMEZONE="Europe/Rome"
+LIVE_KEYBOARD_LAYOUTS="it"
+CONF
+exit 0

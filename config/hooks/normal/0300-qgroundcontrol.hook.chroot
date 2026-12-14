@@ -1,0 +1,36 @@
+#!/bin/bash
+# QGroundControl non e' pacchettizzato in Debian: AppImage upstream.
+set -u
+echo "I: [SecDebDroneOS] QGroundControl"
+DEST=/opt/qgroundcontrol
+mkdir -p "$DEST"
+URLS=(
+  "https://github.com/mavlink/qgroundcontrol/releases/latest/download/QGroundControl-x86_64.AppImage"
+  "https://d176tv9ibo4jno.cloudfront.net/latest/QGroundControl.AppImage"
+)
+OK=0
+for U in "${URLS[@]}"; do
+  if wget -q --timeout=60 --tries=2 -O "$DEST/QGroundControl.AppImage" "$U"; then
+    if [ "$(stat -c%s "$DEST/QGroundControl.AppImage")" -gt 50000000 ]; then OK=1; break; fi
+  fi
+done
+if [ "$OK" = "1" ]; then
+  chmod +x "$DEST/QGroundControl.AppImage"
+  ln -sf "$DEST/QGroundControl.AppImage" /usr/local/bin/qgroundcontrol
+  apt-get install -y libfuse2t64 2>/dev/null || apt-get install -y libfuse2 2>/dev/null || true
+  cat > /usr/share/applications/qgroundcontrol.desktop <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=QGroundControl
+Comment=Ground Control Station per ArduPilot e PX4
+Exec=/usr/local/bin/qgroundcontrol
+Icon=utilities-system-monitor
+Terminal=false
+Categories=Science;Engineering;
+DESKTOP
+  echo "I: [SecDebDroneOS]   QGroundControl incluso"
+else
+  rm -f "$DEST/QGroundControl.AppImage"
+  echo "W: [SecDebDroneOS]   QGroundControl NON scaricato"
+fi
+exit 0

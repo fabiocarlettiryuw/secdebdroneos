@@ -1,0 +1,19 @@
+# --- desktop XFCE leggero ---
+xfce4
+xfce4-terminal
+xfce4-power-manager
+xfce4-screenshooter
+xfce4-taskmanager
+thunar-archive-plugin
+xarchiver
+mousepad
+ristretto
+lightdm
+lightdm-gtk-greeter
+network-manager-gnome
+pipewire-audio
+pavucontrol
+firefox-esr
+fonts-dejavu
+xdg-utils
+plymouth-themes

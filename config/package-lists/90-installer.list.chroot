@@ -1,0 +1,13 @@
+# --- installer grafico ---
+# Se il build fallisce qui, cancella questo file: ottieni comunque
+# una ISO live funzionante, solo non installabile su disco.
+calamares
+calamares-settings-debian
+# GRUB nel sistema installato: Calamares non puo' scaricarlo
+# (apt-indices e' disabilitato e 'grub-efi' non esiste piu' in Debian 13)
+grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
+efibootmgr
+grub-pc-bin
+grub2-common

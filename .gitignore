@@ -1,0 +1,25 @@
+# --- artefatti di live-build ---
+cache/
+chroot/
+chroot.files
+chroot.packages.*
+binary/
+binary.packages
+.build/
+.lock
+*.contents
+
+# --- immagini prodotte ---
+*.iso
+*.img
+*.hybrid.iso
+*.sha256
+*.md5
+
+# --- log ---
+*.log
+build-run.log
+
+# --- varie ---
+local/
+.DS_Store

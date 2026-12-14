@@ -1,0 +1,23 @@
+# --- toolchain UAV: telemetria, GNSS, video, RF ---
+gpsd
+gpsd-clients
+chrony
+minicom
+picocom
+setserial
+ffmpeg
+mpv
+gstreamer1.0-tools
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-libav
+rtl-sdr
+rtl-433
+libimage-exiftool-perl
+sqlite3
+python3-numpy
+python3-matplotlib
+tshark
+wireshark
+cmatrix
