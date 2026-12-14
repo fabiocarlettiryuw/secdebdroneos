@@ -1,5 +1,9 @@
 # SecDebDroneOS
 
+<p align="center">
+  <img src="docs/banner.png" alt="SecDebDroneOS" width="100%">
+</p>
+
 Distribuzione GNU/Linux live basata su **Debian 13 "trixie"**, orientata al lavoro con droni e sistemi UAV: analisi dei log di volo, simulazione SITL, collegamento ai flight controller, strumenti di rete e di sicurezza.
 
 **Versione:** 0.1.0 "Icarus" — architettura `amd64`
@@ -11,6 +15,23 @@ Distribuzione GNU/Linux live basata su **Debian 13 "trixie"**, orientata al lavo
 Un'immagine ISO ibrida avviabile da USB o da macchina virtuale, con desktop XFCE in italiano e installatore grafico Calamares. Pensata per avere su una chiavetta un ambiente già pronto per intervenire su un drone, senza installare nulla.
 
 Si avvia come **live**, con utente `pilot` senza password, oppure si installa su disco.
+
+## Perché esiste
+
+Chi lavora sui droni sta a cavallo di due mondi che raramente si parlano. Da una parte la telemetria, i log di volo, i firmware dei flight controller. Dall'altra le reti, i protocolli e la loro sicurezza.
+
+I due mondi si toccano più di quanto sembri. MAVLink nasce senza autenticazione né cifratura. I collegamenti radio viaggiano in chiaro. Le stazioni di terra girano spesso su macchine condivise con tutto il resto del lavoro, con le porte seriali aperte a chiunque passi di lì. Un incidente di volo e un incidente di sicurezza, davanti a un log, si somigliano parecchio.
+
+SecDebDroneOS mette gli strumenti dei due mondi sulla stessa chiavetta: leggere un `.ulg` di PX4 e, nello stesso ambiente, catturare il traffico del collegamento che lo ha prodotto. Senza installare niente, senza portarsi dietro il portatile di lavoro, senza lasciare tracce sulla macchina ospite.
+
+## A chi serve
+
+- A chi opera con i droni e vuole un ambiente già pronto per collegarsi, diagnosticare e aggiornare in campo
+- A chi analizza un volo dopo che qualcosa è andato storto, e ha bisogno sia dei log sia del traffico
+- A chi tiene corsi e ha bisogno che venti persone partano dallo stesso identico sistema
+- A chi studia la sicurezza dei protocolli UAV e preferisce un ambiente effimero a una macchina sporca
+
+Gli strumenti di analisi di rete inclusi vanno usati su sistemi propri o su sistemi per i quali si è ricevuta un'autorizzazione scritta. La distribuzione non cambia questo principio, lo dà per scontato.
 
 ## Caratteristiche
 

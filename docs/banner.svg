@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1020"/>
+      <stop offset="1" stop-color="#15213b"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#2dd4bf" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#grid)"/>
+
+  <g fill="none" stroke="#22d3ee" stroke-opacity="0.10">
+    <circle cx="1010" cy="190" r="118"/>
+    <circle cx="1010" cy="190" r="168"/>
+    <circle cx="1010" cy="190" r="218"/>
+  </g>
+
+  <g stroke="url(#ac)" stroke-width="9" stroke-linecap="round" stroke-opacity="0.95">
+    <line x1="1010" y1="190" x2="925" y2="133"/>
+    <line x1="1010" y1="190" x2="1095" y2="133"/>
+    <line x1="1010" y1="190" x2="925" y2="247"/>
+    <line x1="1010" y1="190" x2="1095" y2="247"/>
+  </g>
+
+  <g fill="#22d3ee" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2">
+    <ellipse cx="925" cy="133" rx="56" ry="12"/>
+    <ellipse cx="1095" cy="133" rx="56" ry="12"/>
+    <ellipse cx="925" cy="247" rx="56" ry="12"/>
+    <ellipse cx="1095" cy="247" rx="56" ry="12"/>
+  </g>
+
+  <g fill="#7dd3fc">
+    <circle cx="925" cy="133" r="6"/>
+    <circle cx="1095" cy="133" r="6"/>
+    <circle cx="925" cy="247" r="6"/>
+    <circle cx="1095" cy="247" r="6"/>
+  </g>
+
+  <rect x="974" y="168" width="72" height="44" rx="15" fill="#0e2742" stroke="url(#ac)" stroke-width="3"/>
+  <circle cx="1010" cy="222" r="11" fill="#22d3ee" fill-opacity="0.85"/>
+  <circle cx="1010" cy="222" r="4" fill="#0a1020"/>
+
+  <g font-family="DejaVu Sans, Verdana, sans-serif">
+    <text x="90" y="175" font-size="70" font-weight="bold" fill="#f1f5f9">SecDebDroneOS</text>
+    <rect x="92" y="198" width="118" height="5" rx="2.5" fill="url(#ac)"/>
+    <text x="92" y="252" font-size="25" fill="#94a3b8">Distribuzione live Debian 13 per la sicurezza</text>
+    <text x="92" y="286" font-size="25" fill="#94a3b8">e per i sistemi UAV</text>
+    <rect x="90" y="315" width="214" height="40" rx="20" fill="#0e2742" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="2"/>
+    <text x="112" y="341" font-size="19" fill="#7dd3fc">0.1.0 &#8220;Icarus&#8221; &#183; amd64</text>
+  </g>
+</svg>
