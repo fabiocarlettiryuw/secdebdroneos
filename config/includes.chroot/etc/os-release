@@ -1,8 +1,8 @@
-PRETTY_NAME="SecDebDroneOS 0.1.0 (Icarus)"
+PRETTY_NAME="SecDebDroneOS 0.2.0 (Daedalus)"
 NAME="SecDebDroneOS"
-VERSION_ID="0.1.0"
-VERSION="0.1.0 (Icarus)"
-VERSION_CODENAME=Icarus
+VERSION_ID="0.2.0"
+VERSION="0.2.0 (Daedalus)"
+VERSION_CODENAME=Daedalus
 ID=secdebdroneos
 ID_LIKE=debian
 HOME_URL="https://github.com/fabiocarlettiryuw/secdebdroneos"

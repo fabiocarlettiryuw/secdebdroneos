@@ -1,4 +1,4 @@
 DISTRIB_ID=SecDebDroneOS
-DISTRIB_RELEASE=0.1.0
-DISTRIB_CODENAME=Icarus
-DISTRIB_DESCRIPTION="SecDebDroneOS 0.1.0 (basata su Debian trixie)"
+DISTRIB_RELEASE=0.2.0
+DISTRIB_CODENAME=Daedalus
+DISTRIB_DESCRIPTION="SecDebDroneOS 0.2.0 (basata su Debian testing)"

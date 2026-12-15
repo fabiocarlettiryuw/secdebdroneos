@@ -1,6 +1,6 @@
 
-  SecDebDroneOS 0.1.0 "Icarus"
-  GNU/Linux per operazioni con droni - base Debian trixie
+  SecDebDroneOS 0.2.0 "Daedalus"
+  GNU/Linux per operazioni con droni - base Debian testing
 
   Verifica ambiente:  sddo-check
   Documentazione:     https://github.com/fabiocarlettiryuw/secdebdroneos

@@ -1,0 +1,9 @@
+#!/bin/bash
+# Pacchetti che in testing possono essere temporaneamente non installabili.
+set -u
+for p in radare2; do
+  apt-get install -y --no-install-recommends "$p" 2>/dev/null \
+    && echo "I: [SecDebDroneOS] installato (opzionale): $p" \
+    || echo "W: [SecDebDroneOS] non disponibile ora in testing: $p"
+done
+exit 0
