@@ -6,6 +6,8 @@
 
 > Distribuzione **Debian live** orientata alla **sicurezza informatica**, con un focus specifico sul mondo dei **droni / UAV**.
 
+*Read this page in [English](README.en.md).*
+
 ## 🎯 Visione
 
 SecDebDroneOS nasce per essere un **punto di riferimento** per chi lavora sulla sicurezza nel mondo UAV. I droni stanno prendendo sempre più piede — logistica, monitoraggio, ispezione industriale, agricoltura, difesa — ma **oggi non esiste una raccolta organica di strumenti** pensata per analizzarne, testarne e metterne in sicurezza l'ecosistema. Questa distribuzione riunisce, in un unico ambiente live pronto all'uso, gli strumenti di sicurezza, analisi forense, radio software-defined (SDR) e controllo UAV che normalmente andrebbero cercati, installati e configurati uno a uno.
