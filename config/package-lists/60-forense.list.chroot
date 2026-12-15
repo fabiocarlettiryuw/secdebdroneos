@@ -1,0 +1,35 @@
+# 0.2.0 - forensics, recupero dati, audit e web (Debian testing)
+# esclusi perche' assenti in testing: nuclei, volatility3
+apparmor
+ufw
+forensics-all
+fatcat
+foremost
+scalpel
+testdisk
+sleuthkit
+guymager
+chkrootkit
+unhide
+secure-delete
+safecopy
+ext3grep
+ddrescueview
+ddrutility
+time-decode
+hexcompare
+fcrackzip
+radare2
+autopsy
+clamav
+bleachbit
+ffuf
+gobuster
+sslsplit
+unrar-free
+xarchiver
+mplayer
+gimp
+chromium
+filezilla
+python3
