@@ -86,3 +86,7 @@ Costruzione con `live-build` in container Docker. Vedi `config.env` per nome, ve
 ## 📄 Licenza
 
 GPL-3.0 — vedi [LICENSE](LICENSE).
+
+---
+
+Ideato e realizzato da **Fabio Carletti** aka *Ryuw*.
