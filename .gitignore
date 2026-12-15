@@ -24,3 +24,9 @@ build-run.log
 local/
 .DS_Store
 *.iso.part*
+
+# --- artefatti rigenerati a ogni build ---
+SHA256SUMS
+binary.modified_timestamps
+*-amd64.files
+*-amd64.packages
