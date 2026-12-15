@@ -10,6 +10,13 @@ Distribuzione GNU/Linux live basata su **Debian 13 "trixie"**, ideata da Fabio C
 
 ---
 
+## Scarica
+
+Le immagini pronte sono nella pagina [Releases](https://github.com/fabiocarlettiryuw/secdebdroneos/releases/latest). L'ISO supera i 2 GB, quindi e' divisa in parti: scarica tutte le `part*` e il file `.sha256`, poi ricomponi e verifica:
+
+    cat secdebdroneos-0.1.0-amd64.iso.part* > secdebdroneos-0.1.0-amd64.iso
+    sha256sum -c secdebdroneos-0.1.0-amd64.iso.sha256
+
 ## Cos'è
 
 Un'immagine ISO ibrida avviabile da USB o da macchina virtuale, con desktop XFCE in italiano e installatore grafico Calamares. Pensata per avere su una chiavetta un ambiente già pronto per intervenire su un drone, senza installare nulla.
