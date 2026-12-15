@@ -13,7 +13,7 @@ lb config noauto \
     --apt-recommends     true \
     --backports          false \
     --security           true \
-    --updates            true \
+    --updates            false \
     --firmware-binary    true \
     --firmware-chroot    true \
     --memtest            none \

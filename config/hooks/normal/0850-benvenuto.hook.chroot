@@ -23,6 +23,7 @@ cat >> /etc/bash.bashrc <<'SH'
 # --- SecDebDroneOS benvenuto ---
 if [ -n "$PS1" ] && [ -z "${SDDO_SALUTO:-}" ]; then
     export SDDO_SALUTO=1
+    uname -a
     printf '\n\033[1;36m  Padrone, sono al tuo servizio.\033[0m\n\n'
     [ -r /usr/share/secdebdroneos/logo ] && { printf '\033[36m'; cat /usr/share/secdebdroneos/logo; printf '\033[0m\n'; }
 fi
