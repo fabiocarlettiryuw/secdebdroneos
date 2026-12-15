@@ -6,6 +6,8 @@
 
 Distribuzione GNU/Linux live basata su **Debian 13 "trixie"**, ideata da Fabio Carletti aka Ryuw orientata al lavoro con droni e sistemi UAV: analisi dei log di volo, simulazione SITL, collegamento ai flight controller, strumenti di rete e di sicurezza.
 
+*Read this page in [English](README.en.md).*
+
 **Versione:** 0.1.0 "Icarus" — architettura `amd64`
 
 ---
