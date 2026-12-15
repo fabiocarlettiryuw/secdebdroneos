@@ -8,7 +8,7 @@ elif [ -d boot ] || [ -d isolinux ]; then B=.
 else echo "W: albero binary non trovato"; exit 0; fi
 
 if [ -d "$B/.disk" ]; then
-  printf 'SecDebDroneOS 0.1.0 "Icarus" - amd64 LIVE\n' > "$B/.disk/info"
+  printf 'SecDebDroneOS 0.2.0 "Daedalus" - amd64 LIVE\n' > "$B/.disk/info"
   echo "I:   .disk/info riscritto"
 fi
 
