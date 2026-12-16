@@ -5,7 +5,6 @@ reaver
 dirb
 cryptsetup
 geany
-ettercap-graphical
 # supporto necessario agli hook metasploit/dronesploit
 gnupg
 curl
