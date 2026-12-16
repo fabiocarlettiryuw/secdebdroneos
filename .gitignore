@@ -30,3 +30,7 @@ SHA256SUMS
 binary.modified_timestamps
 *-amd64.files
 *-amd64.packages
+
+# artefatti di build live-build (non versionati)
+secdebdroneos-*-amd64.packages
+secdebdroneos-*-amd64.files
