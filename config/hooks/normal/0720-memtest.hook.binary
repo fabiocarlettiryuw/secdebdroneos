@@ -1,0 +1,19 @@
+#!/bin/bash
+set -u
+echo "I: [SecDebDroneOS] aggiungo voce memtest86+ al menu GRUB-EFI"
+GRUBCFG="$(find . -maxdepth 5 -path '*/boot/grub/grub.cfg' 2>/dev/null | grep -v '/chroot/' | head -1)"
+EFI="$(find . -maxdepth 5 -name 'memtest86+x64.efi' 2>/dev/null | head -1)"
+if [ -z "$GRUBCFG" ] || [ -z "$EFI" ]; then
+  echo "W: [SecDebDroneOS] memtest non aggiunto (grub.cfg='$GRUBCFG' efi='$EFI')"
+  exit 0
+fi
+cp "$EFI" "$(dirname "$GRUBCFG")/memtest86+x64.efi"
+cat >> "$GRUBCFG" <<'EOF'
+
+menuentry "Test della memoria (memtest86+)" {
+    search --set=root --file /boot/grub/memtest86+x64.efi
+    chainloader /boot/grub/memtest86+x64.efi
+}
+EOF
+echo "I: [SecDebDroneOS] voce memtest aggiunta a $GRUBCFG"
+exit 0

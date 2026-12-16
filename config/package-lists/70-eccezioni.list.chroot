@@ -11,3 +11,8 @@ curl
 ca-certificates
 python3-venv
 python3-pip
+mintstick
+uget
+aria2
+transmission-gtk
+memtest86+
