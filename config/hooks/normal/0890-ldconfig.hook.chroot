@@ -1,0 +1,14 @@
+#!/bin/bash
+set -u
+echo "I: [SecDebDroneOS] cache linker statica + stop servizi inutili al boot"
+# riaffermo la cache (le librerie sono gia' tutte installate a questo punto)
+ldconfig || true
+# live = squashfs read-only: la cache non cambia mai, inutile rifarla ogni boot
+for u in ldconfig.service \
+         apt-daily.service apt-daily.timer \
+         apt-daily-upgrade.service apt-daily-upgrade.timer \
+         exim4.service; do
+  ln -sf /dev/null "/etc/systemd/system/$u"
+done
+echo "I:   mascherati: ldconfig, apt-daily(+timer), apt-daily-upgrade(+timer), exim4"
+exit 0

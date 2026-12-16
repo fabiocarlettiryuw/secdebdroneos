@@ -1,0 +1,15 @@
+#!/bin/bash
+set -u
+GRUBCFG="boot/grub/grub.cfg"
+[ -f "$GRUBCFG" ] || GRUBCFG="$(find . -maxdepth 4 -path '*boot/grub/grub.cfg' 2>/dev/null | head -1)"
+if [ -f "$GRUBCFG" ]; then
+  if grep -q '^set timeout=' "$GRUBCFG"; then
+    sed -i 's/^set timeout=.*/set timeout=3/' "$GRUBCFG"
+  else
+    sed -i '1i set timeout=3' "$GRUBCFG"
+  fi
+  echo "I: [SecDebDroneOS] timeout GRUB = 3s"
+else
+  echo "W: [SecDebDroneOS] grub.cfg non trovato"
+fi
+exit 0
