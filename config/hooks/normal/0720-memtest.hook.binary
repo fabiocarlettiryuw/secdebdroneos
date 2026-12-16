@@ -2,16 +2,16 @@
 set -u
 GRUBCFG="boot/grub/grub.cfg"
 [ -f "$GRUBCFG" ] || GRUBCFG="$(find . -maxdepth 4 -path '*boot/grub/grub.cfg' 2>/dev/null | head -1)"
-if [ -f "$GRUBCFG" ] && [ -f boot/grub/memtest86+x64.efi ]; then
+if [ -f "$GRUBCFG" ] && [ -f boot/mt86+x64 ]; then
   cat >> "$GRUBCFG" <<'EOF'
 
-menuentry "Test della memoria (memtest86+)" {
-    search --set=root --file /boot/grub/memtest86+x64.efi
-    chainloader /boot/grub/memtest86+x64.efi
+menuentry "Test della memoria (memtest86+)" --class memtest {
+    search --set=root --file /boot/mt86+x64
+    linux /boot/mt86+x64
 }
 EOF
   echo "I: [SecDebDroneOS] voce memtest aggiunta a $GRUBCFG"
 else
-  echo "W: [SecDebDroneOS] memtest non aggiunto (grub='$GRUBCFG')"
+  echo "W: [SecDebDroneOS] memtest non aggiunto (grub='$GRUBCFG', mt86+x64: $([ -f boot/mt86+x64 ] && echo si || echo no))"
 fi
 exit 0
