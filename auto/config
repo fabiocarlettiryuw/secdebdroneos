@@ -16,7 +16,7 @@ lb config noauto \
     --updates            true \
     --firmware-binary    true \
     --firmware-chroot    true \
-    --memtest            none \
+    --memtest memtest86+           none \
     --debian-installer   none \
     --win32-loader       false \
     --mirror-bootstrap   "${DEBIAN_MIRROR}" \
