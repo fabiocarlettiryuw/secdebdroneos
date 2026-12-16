@@ -1,0 +1,17 @@
+#!/bin/bash
+set -u
+echo "I: [SecDebDroneOS] metasploit-framework: aggiungo repo ufficiale Rapid7"
+install -d /usr/share/keyrings
+ok=0
+for i in 1 2 3; do
+  curl -fsSL https://apt.metasploit.com/metasploit-framework.gpg.key -o /tmp/msf.key && ok=1 && break
+  echo "W: retry download chiave metasploit ($i/3)"; sleep 5
+done
+[ "$ok" = 1 ] || { echo "E: [SecDebDroneOS] chiave metasploit non scaricata"; exit 1; }
+gpg --dearmor -o /usr/share/keyrings/metasploit-framework.gpg /tmp/msf.key && rm -f /tmp/msf.key
+echo "deb [signed-by=/usr/share/keyrings/metasploit-framework.gpg] https://apt.metasploit.com/ lucid main" \
+  > /etc/apt/sources.list.d/metasploit.list
+apt-get update
+apt-get install -y --no-install-recommends metasploit-framework \
+  || { echo "E: [SecDebDroneOS] installazione metasploit-framework fallita"; exit 1; }
+echo "I: [SecDebDroneOS] metasploit-framework installato"

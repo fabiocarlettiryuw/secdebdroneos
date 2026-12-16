@@ -1,0 +1,14 @@
+#!/bin/bash
+set -u
+echo "I: [SecDebDroneOS] dronesploit: installo in venv /opt/dronesploit"
+python3 -m venv /opt/dronesploit || { echo "W: [SecDebDroneOS] venv non creato, dronesploit saltato"; exit 0; }
+/opt/dronesploit/bin/pip install --no-cache-dir --upgrade pip >/dev/null 2>&1
+if /opt/dronesploit/bin/pip install --no-cache-dir dronesploit > /tmp/dronesploit.log 2>&1; then
+  ln -sf /opt/dronesploit/bin/dronesploit /usr/local/bin/dronesploit
+  echo "I: [SecDebDroneOS] dronesploit installato"
+else
+  echo "W: [SecDebDroneOS] dronesploit NON installato (probabile incompatibilità python 3.13 in testing); build continua"
+  tail -5 /tmp/dronesploit.log | sed 's/^/W:   /'
+  rm -rf /opt/dronesploit
+fi
+exit 0

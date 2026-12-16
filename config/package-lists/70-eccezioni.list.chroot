@@ -1,0 +1,14 @@
+# SecDebDroneOS 0.2.0 - aggiunte da Debian testing
+wifite
+aircrack-ng
+reaver
+dirb
+cryptsetup
+geany
+ettercap-graphical
+# supporto necessario agli hook metasploit/dronesploit
+gnupg
+curl
+ca-certificates
+python3-venv
+python3-pip
