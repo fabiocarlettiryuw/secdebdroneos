@@ -1,29 +1,77 @@
 #!/bin/bash
-# Tema di avvio: clona un tema Plymouth esistente e ne sostituisce il logo.
+# Tema di avvio SecDebDroneOS: tema autonomo, sfondo nero + drone verde.
+# Niente clonazione di temi Debian (era quella a portare lo sfondo azzurro).
 set -u
-echo "I: [SecDebDroneOS] tema Plymouth"
-LOGO=/usr/share/backgrounds/sddo-plymouth-logo.png
-if ! command -v plymouth-set-default-theme >/dev/null 2>&1; then echo "W: plymouth assente"; exit 0; fi
-if [ ! -f "$LOGO" ]; then echo "W: logo assente"; exit 0; fi
-BASE=""
-for T in spinfinity spinner glow bgrt two-step; do
-  if [ -d "/usr/share/plymouth/themes/$T" ]; then BASE="$T"; break; fi
-done
-if [ -z "$BASE" ]; then echo "W: nessun tema base disponibile"; exit 0; fi
-rm -rf /usr/share/plymouth/themes/secdebdroneos
-cp -a "/usr/share/plymouth/themes/$BASE" /usr/share/plymouth/themes/secdebdroneos
-cd /usr/share/plymouth/themes/secdebdroneos || exit 0
-[ -f "$BASE.plymouth" ] && mv "$BASE.plymouth" secdebdroneos.plymouth
-sed -i "s|/usr/share/plymouth/themes/$BASE|/usr/share/plymouth/themes/secdebdroneos|g" secdebdroneos.plymouth
-sed -i "s/^Name=.*/Name=SecDebDroneOS/" secdebdroneos.plymouth
-sed -i "s/^Description=.*/Description=Avvio di SecDebDroneOS/" secdebdroneos.plymouth
-for IMG in watermark.png header-image.png logo.png; do
-  [ -f "$IMG" ] && cp -f "$LOGO" "$IMG"
-done
-[ -f watermark.png ] || cp -f "$LOGO" watermark.png
-grep -q '^Watermark' secdebdroneos.plymouth || \
-  echo "Watermark=/usr/share/plymouth/themes/secdebdroneos/watermark.png" >> secdebdroneos.plymouth
+echo "I: [SecDebDroneOS] tema Plymouth (autonomo, nero)"
+command -v plymouth-set-default-theme >/dev/null 2>&1 || { echo "W: plymouth assente"; exit 0; }
+
+THEME=/usr/share/plymouth/themes/secdebdroneos
+LOGO_SRC=/usr/share/backgrounds/sddo-plymouth-logo.png
+rm -rf "$THEME"; mkdir -p "$THEME"
+
+if [ -f "$LOGO_SRC" ]; then
+  cp -f "$LOGO_SRC" "$THEME/logo.png"
+else
+  echo "W: logo assente"
+fi
+
+cat > "$THEME/secdebdroneos.plymouth" <<'PLY'
+[Plymouth Theme]
+Name=SecDebDroneOS
+Description=Avvio di SecDebDroneOS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/secdebdroneos
+ScriptFile=/usr/share/plymouth/themes/secdebdroneos/secdebdroneos.script
+PLY
+
+cat > "$THEME/secdebdroneos.script" <<'SCR'
+# Sfondo nero pieno
+Window.SetBackgroundTopColor(0.0, 0.0, 0.0);
+Window.SetBackgroundBottomColor(0.0, 0.0, 0.0);
+
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+
+# Drone al centro
+logo.image  = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.w = logo.image.GetWidth();
+logo.h = logo.image.GetHeight();
+logo.sprite.SetX(sw / 2 - logo.w / 2);
+logo.sprite.SetY(sh / 2 - logo.h / 2 - 40);
+logo.sprite.SetZ(10);
+
+# Scritta versione (verde) sotto il drone
+ver.image  = Image.Text("SecDebDroneOS   0.2.0   Daedalus", 0.45, 1.0, 0.55);
+ver.sprite = Sprite(ver.image);
+ver.sprite.SetX(sw / 2 - ver.image.GetWidth() / 2);
+ver.sprite.SetY(sh / 2 + logo.h / 2 - 5);
+ver.sprite.SetZ(10);
+
+# Pulsazione del drone = indicatore di caricamento
+tick = 0;
+fun refresh_cb() {
+    tick++;
+    op = 0.55 + 0.45 * Math.Sin(tick / 18);
+    logo.sprite.SetOpacity(op);
+}
+Plymouth.SetRefreshFunction(refresh_cb);
+
+# Messaggi di sistema in basso
+msg.sprite = Sprite();
+fun message_cb(text) {
+    msg.image = Image.Text(text, 0.8, 0.8, 0.8);
+    msg.sprite.SetImage(msg.image);
+    msg.sprite.SetX(sw / 2 - msg.image.GetWidth() / 2);
+    msg.sprite.SetY(sh - 60);
+    msg.sprite.SetZ(20);
+}
+Plymouth.SetMessageFunction(message_cb);
+SCR
+
 plymouth-set-default-theme secdebdroneos || echo "W: set-default-theme fallito"
 update-initramfs -u || true
-echo "I:   tema creato dalla base '$BASE'"
+echo "I:   tema 'secdebdroneos' impostato (nero + drone)"
 exit 0
