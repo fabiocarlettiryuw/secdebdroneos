@@ -3,7 +3,6 @@ set -e
 . "$(dirname "$0")/../config.env"
 
 lb config noauto \
-    --compression zstd \
     --distribution       "${DEBIAN_SUITE}" \
     --architecture       "${ARCH}" \
     --archive-areas      "main contrib non-free non-free-firmware" \
