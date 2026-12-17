@@ -113,7 +113,7 @@ L'utente `pilot` è già nel gruppo `dialout`, quindi le porte seriali sono acce
     cd secdebdroneos
     ./build.sh
 
-La build gira dentro un container `debian:trixie` con live-build, così l'ambiente è sempre lo stesso. Dura dai 20 ai 50 minuti secondo la connessione.
+La build gira dentro un container GNU/Linux Debian con live-build, così l'ambiente è sempre lo stesso.
 
 Altre modalità:
 
@@ -122,30 +122,18 @@ Altre modalità:
 
 Il risultato è `secdebdroneos-0.1.0-amd64.iso` nella radice del progetto.
 
-Il file `config.env` raccoglie nome, versione, utente e mirror: modificare quello, non i singoli hook.
-
 ## Come si prova
 
     # su una chiavetta USB (ATTENZIONE: cancella il disco indicato)
     sudo dd if=secdebdroneos-0.1.0-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 
-    # oppure in VirtualBox: 4 GB di RAM, EFI attivo, controller grafico VBoxSVGA
+    # oppure in VirtualBox: minimo 6 GB di RAM, EFI attivo, controller grafico VBoxSVGA
 
-## Problemi noti
-
-- PlotJuggler non è pacchettizzato in Debian 13: va installato a mano come AppImage.
-- FlightPlot non viene scaricato dagli hook, il progetto non pubblica più un `.jar` pronto.
-- Il ramo stable di DebIan non ha repository con alcuni programmi orientati ai droni. 
-- L'immagine supera i 2 GB, quindi nelle release di GitHub arriva divisa in parti.
-
-Per ricomporre un'immagine divisa:
-
-    cat secdebdroneos-0.1.0-amd64.iso.part* > secdebdroneos-0.1.0-amd64.iso
-    sha256sum -c secdebdroneos-0.1.0-amd64.iso.sha256
+    # oppure in VMware Workstation: minimo 6 GB di RAM, firmware UEFI
 
 ## In programma per la 0.2.0
 
-Debian Testing con driver più aggiornati, strumenti SDR e radiofrequenza, tema Plymouth completo, branding di Calamares, riduzione del peso dell'immagine, PlotJuggler incluso, action riferite per digest maggiori strumenti di cybersecurity e tool di digital forensic.
+Debian Testing con driver più aggiornati, strumenti SDR e radiofrequenza, tema Plymouth completo, branding di Calamares, PlotJuggler incluso, DroneSploit, Metasploit, manuali, action riferite per digest maggiori strumenti di cybersecurity e tool di digital forensic.
 
 ## Licenza
 
