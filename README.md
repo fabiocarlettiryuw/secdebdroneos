@@ -71,7 +71,7 @@ nmap, wireshark, rkhunter, openssh-server (disattivato)
 
 **Sistema e produttività**
 
-LibreOffice completo, VLC, Audacity, GParted, 7zip, cmatrix
+LibreOffice completo, VLC, Audacity, GParted, 7zip
 
 **Compilazione PX4**
 
