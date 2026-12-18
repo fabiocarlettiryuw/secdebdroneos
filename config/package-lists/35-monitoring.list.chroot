@@ -1,0 +1,10 @@
+# Monitoraggio di sistema e risorse
+btop
+atop
+ncdu
+nmon
+lm-sensors
+iftop
+iotop
+s-tui
+glances
