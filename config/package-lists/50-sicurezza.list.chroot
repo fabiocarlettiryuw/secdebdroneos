@@ -11,3 +11,6 @@ zmap
 
 # framework PoC / exploit
 pocsuite3
+
+# framework MITM / recon rete-wifi-BLE
+bettercap
