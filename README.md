@@ -34,7 +34,7 @@ The Sleuth Kit · Autopsy · Guymager · ewf-tools · afflib-tools · dc3dd · f
 ClamAV · chkrootkit · rkhunter · unhide · YARA · AppArmor · ufw · secure-delete · BleachBit
 
 ### 🌐 Rete, web e pentest
-**Metasploit Framework** · Nmap (+ ncat) · masscan · Wireshark / tshark · tcpdump · ngrep · dsniff · sqlmap · ffuf · gobuster · dirb · wfuzz · Hydra · Medusa · Ncrack · brutespray · John the Ripper · hashcat · fcrackzip · sslsplit · ssldump · testssl.sh · smbmap · impacket · polenum · ldapdomaindump · sherlock · exiftool · paramspider · waymore
+**Metasploit Framework** · Nmap (+ ncat) · masscan · Wireshark / tshark · tcpdump · ngrep · dsniff · sqlmap · ffuf · gobuster · dirb · wfuzz · Hydra · Medusa · Ncrack · brutespray · John the Ripper · hashcat · fcrackzip · sslsplit · ssldump · testssl.sh · smbmap · impacket · polenum · ldapdomaindump · sherlock · exiftool · paramspider · waymore · zmap · bettercap · pocsuite3
 
 ### 📶 Wi-Fi
 wifite · aircrack-ng · reaver · bully · hcxtools · hcxdumptool · cowpatty · pixiewps · mdk4
