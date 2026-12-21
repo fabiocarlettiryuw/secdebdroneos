@@ -24,6 +24,9 @@ QGroundControl · MAVProxy · pymavlink · **dronesploit** · dronecan · pyulog
 ### 🛰️ SDR / radio
 GNU Radio (+ Companion) · SDR++ · SDRangel · HackRF · rtl-sdr · rtl-433 · bladeRF · SoapySDR · inspectrum · multimon-ng · readsb (ADS-B)
 
+### 📻 Radioamatore
+fldigi · FreeDV · JS8Call · Dire Wolf · Pat (Winlink) · QLog · CQRLOG · Hamlib (rigctl) · Xastir (APRS)
+
 ### 🔬 Analisi forense e recupero dati
 The Sleuth Kit · Autopsy · Guymager · ewf-tools · afflib-tools · dc3dd · foremost · scalpel · magicrescue · recoverjpeg · TestDisk · PhotoRec · extundelete · ext4magic · ext3grep · ddrescueview · ddrutility · safecopy · myrescue · RegRipper · reglookup · pff-tools · pasco · vinetto · rifiuti2 · aeskeyfind · aesfix · memdump · hashdeep · ssdeep · time-decode · hexcompare · dislocker (volumi BitLocker)
 
