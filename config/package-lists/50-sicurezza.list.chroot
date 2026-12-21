@@ -5,3 +5,6 @@ hydra
 lynis
 tcpdump
 hackrf
+
+# scanner di rete Internet-wide
+zmap
