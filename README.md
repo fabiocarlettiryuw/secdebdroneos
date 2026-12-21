@@ -12,7 +12,7 @@ SecDebDroneOS nasce per essere un **punto di riferimento** per chi lavora sulla 
 
 ## 🆕 Novità della 0.2.0 "Daedalus"
 
-Costruita su **Debian testing** (la 0.1.0 era su Debian stable). Rispetto alla prima versione aggiunge un arsenale forense e di recupero dati, strumenti Wi-Fi, e — come eccezioni mirate — **Metasploit** (repo ufficiale Rapid7) e **dronesploit** (PyPI). Nuovo sfondo *Circuit*, splash di avvio con anno **2027**, e `uname -a` prima del saluto in terminale.
+Costruita su **Debian testing** (la 0.1.0 era su Debian stable). Rispetto alla prima versione aggiunge un arsenale forense e di recupero dati, strumenti Wi-Fi, e — come eccezioni mirate — **Metasploit** (repo ufficiale Rapid7) e **dronesploit** (PyPI). Nuovo sfondo *Circuit*, splash di avvio con anno **2027**, e `uname -a` prima del saluto in terminale. Kernel **PREEMPT_RT** (realtime) per audio e SDR a bassa latenza.
 
 ## 🧰 Programmi inclusi
 
