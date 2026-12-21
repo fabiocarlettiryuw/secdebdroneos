@@ -22,7 +22,7 @@ Costruita su **Debian testing** (la 0.1.0 era su Debian stable). Rispetto alla p
 QGroundControl · MAVProxy · pymavlink · **dronesploit** · dronecan · pyulog (log PX4/ULog) · gpredict · stlink-tools · openocd · dfu-util · gpsd · gpsbabel · gpscorrelate · viking
 
 ### 🛰️ SDR / radio
-GNU Radio (+ Companion) · HackRF · rtl-sdr · rtl-433 · bladeRF · SoapySDR
+GNU Radio (+ Companion) · SDR++ · SDRangel · HackRF · rtl-sdr · rtl-433 · bladeRF · SoapySDR · inspectrum · multimon-ng · readsb (ADS-B)
 
 ### 🔬 Analisi forense e recupero dati
 The Sleuth Kit · Autopsy · Guymager · ewf-tools · afflib-tools · dc3dd · foremost · scalpel · magicrescue · recoverjpeg · TestDisk · PhotoRec · extundelete · ext4magic · ext3grep · ddrescueview · ddrutility · safecopy · myrescue · RegRipper · reglookup · pff-tools · pasco · vinetto · rifiuti2 · aeskeyfind · aesfix · memdump · hashdeep · ssdeep · time-decode · hexcompare · dislocker (volumi BitLocker)
