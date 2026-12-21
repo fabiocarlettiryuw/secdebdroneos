@@ -8,3 +8,6 @@ hackrf
 
 # scanner di rete Internet-wide
 zmap
+
+# framework PoC / exploit
+pocsuite3
