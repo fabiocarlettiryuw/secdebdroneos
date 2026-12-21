@@ -40,7 +40,11 @@ wifite · aircrack-ng · reaver · bully · hcxtools · hcxdumptool · cowpatty 
 steghide · stegseek · stegcracker · fcrackzip
 
 ### 🖥️ Utility e desktop
-geany · mousepad · vim · GIMP · Chromium · Firefox ESR · FileZilla · VLC · mpv · LibreOffice · cryptsetup · GParted · xarchiver · unrar-free · cmatrix
+geany · mousepad · vim · GIMP · Chromium · Firefox ESR · FileZilla · VLC · mpv · LibreOffice · cryptsetup · GParted · xarchiver · unrar-free
+
+## 🎮 Fun
+
+Un po' di svago da terminale (ASCII / ncurses), per staccare tra un log e l'altro: **pacman4console** (Pac-Man), **ninvaders** (Space Invaders), **vitetris** (Tetris) e **cmatrix** (effetto "pioggia" di Matrix).
 
 ## ⏳ Note su Debian testing
 `radare2` ed `ettercap` sono rimasti **fuori** da questa release: durante il build non erano installabili da testing (transizione di dipendenze per radare2, rimozione da testing per ettercap). Verranno rivalutati per le release future.
