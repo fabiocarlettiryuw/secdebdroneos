@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+ssh -Q kex | grep -q '^mlkem768x25519-sha256$'
+rm -f /etc/ssh/ssh_host_*
+systemctl disable ssh.service ssh.socket 2>/dev/null || true

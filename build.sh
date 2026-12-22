@@ -58,6 +58,14 @@ pulisci() {
   rm -f config/includes.chroot/etc/{os-release,lsb-release,motd,issue}
 }
 
+# Mette al sicuro le ISO esistenti prima di qualsiasi pulizia
+ARCHIVIO_ISO="${ARCHIVIO_ISO:-$HOME/iso-release/archivio}"
+for f in ./*.iso; do
+  [ -e "$f" ] || continue
+  mkdir -p "$ARCHIVIO_ISO"
+  mv -n "$f" "$ARCHIVIO_ISO/$(date +%Y%m%d-%H%M%S)-$(basename "$f")"
+done
+
 [ "$MODE" = "clean" ] && { pulisci; exit 0; }
 
 if [ "$MODE" = "native" ]; then
