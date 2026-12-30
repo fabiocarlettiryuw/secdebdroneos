@@ -1,0 +1,20 @@
+#!/bin/bash
+# Menu di avvio UEFI: tema grafico e voci in italiano.
+set -u
+if [ -d binary ]; then B=binary; else B=.; fi
+G="$B/boot/grub"
+[ -f "$G/grub.cfg" ] && [ -f "$G/sddo-tema/theme.txt" ] || { echo "E: [SecDebDroneOS] menu di avvio: file mancanti"; exit 1; }
+mkdir -p "$G/live-theme"
+cp -f "$G/sddo-tema/theme.txt" "$G"/sddo-tema/sel_*.png "$G/live-theme/"
+cp -f "$G/sddo-tema/splash.png" "$G/splash.png"
+sed -i \
+  -e 's/^menuentry "Live system ([^)]*fail-safe mode)"/menuentry "Avvio di emergenza (fail-safe)"/' \
+  -e 's/^menuentry "Live system ([^)]*)"/menuentry "Avvia SecDebDroneOS"/' \
+  -e "s/^submenu 'Utilities\.\.\.'/submenu 'Strumenti...'/" \
+  -e 's/menuentry "UEFI Firmware Settings"/menuentry "Impostazioni del firmware UEFI"/' \
+  -e 's/menuentry "Verify integrity of the boot medium"/menuentry "Verifica integrità della ISO"/' \
+  "$G/grub.cfg"
+# 800x600 sgrana il disegno: si prova prima 1024x768
+sed -i 's/set gfxmode=800x600$/set gfxmode=1024x768,800x600,auto/' "$G/config.cfg"
+grep -q 'Avvia SecDebDroneOS' "$G/grub.cfg" || { echo "E: [SecDebDroneOS] voci del menu non riconosciute"; exit 1; }
+echo "I: [SecDebDroneOS] menu di avvio personalizzato"

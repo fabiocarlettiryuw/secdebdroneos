@@ -1,0 +1,4 @@
+# --- Audit crittografico, SBOM, pacchetti di rete (Debian testing) - SecDebDroneOS 0.2.0 ---
+python3-cryptolyzer
+syft
+python3-scapy

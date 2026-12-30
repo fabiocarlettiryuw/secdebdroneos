@@ -13,7 +13,7 @@ if [ -f /etc/default/gpsd ]; then
 fi
 systemctl disable gpsd.socket 2>/dev/null || true
 mkdir -p /etc/live/config.conf.d
-echo 'LIVE_USER_DEFAULT_GROUPS="audio cdrom dip floppy video netdev powerdev scanner bluetooth dialout plugdev"' \
+echo 'LIVE_USER_DEFAULT_GROUPS="audio cdrom dip floppy video netdev scanner bluetooth dialout plugdev"' \
   > /etc/live/config.conf.d/20-secdebdroneos-groups.conf
 echo "wireshark-common wireshark-common/install-setuid boolean true" | debconf-set-selections || true
 dpkg-reconfigure -f noninteractive wireshark-common 2>/dev/null || true

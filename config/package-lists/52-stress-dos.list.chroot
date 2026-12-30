@@ -1,0 +1,5 @@
+# --- Stress test / DoS (Debian testing) - SecDebDroneOS 0.2.0 ---
+siege
+slowhttptest
+dhcpig
+goldeneye

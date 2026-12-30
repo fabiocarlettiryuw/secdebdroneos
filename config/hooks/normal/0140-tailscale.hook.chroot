@@ -1,0 +1,23 @@
+#!/bin/bash
+# Tailscale: non e' in Debian, si prende dal repository ufficiale del progetto.
+# Il servizio resta spento: si attiva con "sudo systemctl enable --now tailscaled".
+set -u
+echo "I: [SecDebDroneOS] tailscale: aggiungo repo ufficiale"
+KEY=/usr/share/keyrings/tailscale-archive-keyring.gpg
+install -d /usr/share/keyrings
+ok=0
+for i in 1 2 3; do
+  curl -fsSL https://pkgs.tailscale.com/stable/debian/forky.noarmor.gpg -o "$KEY" && ok=1 && break
+  echo "W: retry download chiave tailscale ($i/3)"; sleep 5
+done
+[ "$ok" = 1 ] || { echo "E: [SecDebDroneOS] chiave tailscale non scaricata"; exit 1; }
+chmod 0644 "$KEY"
+echo "deb [signed-by=$KEY] https://pkgs.tailscale.com/stable/debian forky main" \
+  > /etc/apt/sources.list.d/tailscale.list
+apt-get update
+apt-get install -y --no-install-recommends tailscale \
+  || { echo "E: [SecDebDroneOS] installazione tailscale fallita"; exit 1; }
+systemctl disable tailscaled.service 2>/dev/null || true
+# nessuna identita' di macchina deve finire nell'immagine
+rm -rf /var/lib/tailscale/* /var/cache/tailscale/*
+echo "I: [SecDebDroneOS] tailscale installato, servizio disattivato"

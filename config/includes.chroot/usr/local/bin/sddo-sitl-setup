@@ -1,0 +1,25 @@
+#!/bin/bash
+# Prepara PX4 SITL: clona il repository e compila il simulatore.
+# Non e' incluso nella ISO perche' pesa ~4 GB. Richiede rete.
+set -e
+DEST="${1:-$HOME/px4}"
+echo "=============================================="
+echo " PX4 SITL -> $DEST"
+echo " Servono circa 4 GB di disco e una connessione."
+echo " Ctrl+C entro 5 secondi per annullare."
+echo "=============================================="
+sleep 5
+mkdir -p "$DEST"
+if [ ! -d "$DEST/PX4-Autopilot/.git" ]; then
+  git clone --recursive --depth 1 https://github.com/PX4/PX4-Autopilot.git "$DEST/PX4-Autopilot"
+else
+  echo ">> repository gia' presente, aggiorno i submodule"
+  git -C "$DEST/PX4-Autopilot" submodule update --init --recursive
+fi
+cd "$DEST/PX4-Autopilot"
+if [ -f Tools/setup/requirements.txt ]; then
+  /opt/uav-venv/bin/pip install --no-cache-dir -r Tools/setup/requirements.txt || \
+    echo "W: alcune dipendenze Python non installate"
+fi
+echo ">> compilazione (lunga la prima volta)"
+make px4_sitl jmavsim

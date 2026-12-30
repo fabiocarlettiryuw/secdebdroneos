@@ -1,0 +1,13 @@
+#!/bin/bash
+# Menu di avvio del sistema installato: controlla che il tema ci sia e sia coerente.
+set -u
+ko() { echo "E: [SecDebDroneOS] menu del sistema installato: $*"; exit 1; }
+C=/etc/default/grub.d/secdebdroneos.cfg
+T=/usr/share/grub/themes/secdebdroneos
+[ -s $C ] && sh -n $C || ko "$C mancante o errato"
+for f in theme.txt splash.png sel_c.png sel_w.png; do [ -s $T/$f ] || ko "$T/$f mancante"; done
+# grub-install deve continuare a vedere il nome di Debian (Secure Boot)
+N=$(echo "GRUB_DISTRIBUTOR=Debian; . $C; echo \$GRUB_DISTRIBUTOR" | sh)
+[ "$N" = Debian ] || ko "grub-install vedrebbe '$N'"
+chmod 0644 $C $T/*; chmod 0755 $T
+echo "I: [SecDebDroneOS] menu di avvio del sistema installato personalizzato"

@@ -1,0 +1,13 @@
+# ModemManager non deve interrogare flight controller e radio di telemetria:
+# aprendo la porta seriale disturba MAVProxy e QGroundControl.
+ACTION!="add|change|move|bind", GOTO="sddo_mm_end"
+SUBSYSTEM!="usb", GOTO="sddo_mm_end"
+ENV{DEVTYPE}!="usb_device", GOTO="sddo_mm_end"
+ATTR{idVendor}=="26ac", ENV{ID_MM_DEVICE_IGNORE}="1"
+ATTR{idVendor}=="2dae", ENV{ID_MM_DEVICE_IGNORE}="1"
+ATTR{idVendor}=="1209", ENV{ID_MM_DEVICE_IGNORE}="1"
+ATTR{idVendor}=="0483", ATTR{idProduct}=="5740", ENV{ID_MM_DEVICE_IGNORE}="1"
+ATTR{idVendor}=="10c4", ATTR{idProduct}=="ea60", ENV{ID_MM_DEVICE_IGNORE}="1"
+ATTR{idVendor}=="0403", ATTR{idProduct}=="6001", ENV{ID_MM_DEVICE_IGNORE}="1"
+ATTR{idVendor}=="0403", ATTR{idProduct}=="6015", ENV{ID_MM_DEVICE_IGNORE}="1"
+LABEL="sddo_mm_end"

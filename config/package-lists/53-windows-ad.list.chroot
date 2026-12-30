@@ -1,0 +1,4 @@
+# --- Windows / Active Directory / RDP (Debian testing) - SecDebDroneOS 0.2.0 ---
+python3-impacket
+freerdp3-x11
+rdesktop

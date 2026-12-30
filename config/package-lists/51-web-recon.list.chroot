@@ -1,0 +1,9 @@
+# --- Web recon e fuzzing (Debian testing) - SecDebDroneOS 0.2.0 ---
+dirsearch
+arjun
+wfuzz
+whatweb
+parsero
+assetfinder
+recon-ng
+sublist3r

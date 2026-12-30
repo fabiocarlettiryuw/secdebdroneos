@@ -1,0 +1,23 @@
+#!/bin/bash
+# Cinnamon entra solo come pacchetto consigliato da altri: il desktop e' XFCE, quindi si toglie.
+# Se un giorno portasse via qualcosa d'altro, non si rimuove nulla.
+set -u
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C
+INST=$(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' 2>/dev/null | awk '$1=="ii" && $2 ~ /^(cinnamon|nemo|muffin)/ {print $2}')
+[ -n "$INST" ] || { echo "I: [SecDebDroneOS] Cinnamon non presente"; exit 0; }
+# la pulizia finale (autoremove) non deve portare via questi, utili anche con XFCE
+for p in mate-polkit gnome-keyring libpam-gnome-keyring blueman bluez-obexd system-config-printer cups \
+         gnome-disk-utility gvfs-backends gvfs-fuse xdg-desktop-portal-gtk xdg-user-dirs file-roller \
+         accountsservice gnome-icon-theme adwaita-icon-theme pipewire-pulse wireplumber xwayland xserver-xorg; do
+  dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'ok installed' && apt-mark manual "$p" >/dev/null
+done
+# shellcheck disable=SC2086
+SIM=$(apt-get -s purge $INST 2>&1 | awk '$1=="Purg" || $1=="Remv" {print $2}')
+FUORI=$(printf '%s\n' "$SIM" | grep -vE '^(cinnamon|nemo|muffin|libcinnamon|libmuffin|libnemo|gir1\.2-(cinnamon|meta-muffin|nemo|cmenu|cvc))' | xargs)
+if [ -z "$SIM" ] || [ -n "$FUORI" ]; then
+  echo "W: [SecDebDroneOS] Cinnamon NON rimosso, porterebbe via: ${FUORI:-(simulazione vuota)}"; exit 0
+fi
+# shellcheck disable=SC2086
+apt-get purge -y $INST || { echo "E: [SecDebDroneOS] rimozione di Cinnamon fallita"; exit 1; }
+echo "I: [SecDebDroneOS] Cinnamon rimosso. Pacchetti orfani, tolti dalla pulizia finale:"
+apt-get -s autoremove 2>/dev/null | awk '$1=="Remv" {print $2}' | xargs | fold -s -w 150

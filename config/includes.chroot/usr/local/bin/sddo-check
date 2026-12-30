@@ -1,0 +1,22 @@
+#!/bin/bash
+PATH="$PATH:/usr/sbin:/sbin"
+# Verifica rapida dell'ambiente UAV. Non modifica nulla.
+echo "=============================================="
+. /etc/os-release 2>/dev/null
+echo " ${PRETTY_NAME:-SecDebDroneOS} - verifica ambiente"
+echo "=============================================="
+echo
+printf "%-24s" "Kernel:";         uname -r
+printf "%-24s" "MAVProxy:";       command -v mavproxy.py >/dev/null && mavproxy.py --version 2>/dev/null | grep -v WARNING | head -1 || echo "assente"
+printf "%-24s" "pymavlink:";      /opt/uav-venv/bin/python -c "import pymavlink;print(pymavlink.__version__)" 2>/dev/null || echo "assente"
+printf "%-24s" "QGroundControl:"; [ -x /usr/local/bin/qgroundcontrol ] && echo "installato" || echo "assente"
+printf "%-24s" "gpsd:";           command -v gpsd >/dev/null && echo "installato" || echo "assente"
+printf "%-24s" "ffmpeg:";         command -v ffmpeg >/dev/null && ffmpeg -version 2>/dev/null | head -1 | cut -d' ' -f1-3 || echo "assente"
+printf "%-24s" "rtl_sdr:";        command -v rtl_sdr >/dev/null && echo "installato" || echo "assente"
+echo
+echo "--- Porte seriali rilevate -------------------"
+ls -l /dev/ttyACM* /dev/ttyUSB* /dev/pixhawk /dev/ardupilot /dev/sikradio 2>/dev/null || echo "nessuna porta collegata"
+echo
+echo "Connessione tipica:"
+echo "  mavproxy.py --master=/dev/ttyACM0 --baudrate 115200 --console"
+echo "  mavproxy.py --master=/dev/sikradio --baudrate 57600"

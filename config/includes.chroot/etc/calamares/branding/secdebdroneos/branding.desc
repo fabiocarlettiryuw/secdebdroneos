@@ -1,0 +1,42 @@
+---
+# Aspetto dell'installatore di SecDebDroneOS
+componentName:   secdebdroneos
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+
+strings:
+    productName:         SecDebDroneOS
+    shortProductName:    SecDebDroneOS
+    version:             0.2.0 "Daedalus"
+    shortVersion:        "0.2.0"
+    versionedName:       SecDebDroneOS 0.2.0
+    shortVersionedName:  SecDebDroneOS 0.2.0
+    # NON cambiare: il GRUB firmato per Secure Boot cerca la sua
+    # configurazione in EFI/debian, e questo nome decide la cartella.
+    bootloaderEntryName: Debian
+    productUrl:          https://github.com/fabiocarlettiryuw/secdebdroneos
+    supportUrl:          https://github.com/fabiocarlettiryuw/secdebdroneos/issues
+    knownIssuesUrl:      https://github.com/fabiocarlettiryuw/secdebdroneos/issues
+    releaseNotesUrl:     https://github.com/fabiocarlettiryuw/secdebdroneos/releases
+    donateUrl:           https://github.com/fabiocarlettiryuw/secdebdroneos
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "benvenuto.png"
+
+slideshow:               "show.qml"
+
+style:
+   SidebarBackground:        "#070c14"
+   SidebarText:              "#c8d6e0"
+   SidebarTextCurrent:       "#22ff88"
+   SidebarBackgroundCurrent: "#0f3326"
+
+slideshowAPI: 2

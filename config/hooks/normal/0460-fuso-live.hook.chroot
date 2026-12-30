@@ -1,0 +1,21 @@
+#!/bin/bash
+# tzdata non legge piu' /etc/timezone, quindi il componente 0070-tzdata di
+# live-config riporta la live a Etc/UTC. Questo, subito dopo, rimette il fuso.
+set -u
+D=/usr/lib/live/config
+[ -d "$D" ] || D=/lib/live/config
+[ -e "$D/0070-tzdata" ] || { echo "E: [SecDebDroneOS] componente tzdata di live-config non trovato"; exit 1; }
+cat > "$D/0071-secdebdroneos-fuso" <<'SH'
+#!/bin/sh
+Z=Europe/Rome
+for P in $(cat /proc/cmdline); do
+  case "$P" in live-config.timezone=*|timezone=*) Z="${P#*timezone=}" ;; esac
+done
+case "$Z" in *..*|/*) Z=Europe/Rome ;; esac
+[ -f "/usr/share/zoneinfo/$Z" ] || Z=Europe/Rome
+ln -sfn "/usr/share/zoneinfo/$Z" /etc/localtime
+echo "$Z" > /etc/timezone
+echo -n " fuso"
+SH
+chmod 0755 "$D/0071-secdebdroneos-fuso"
+echo "I: [SecDebDroneOS] fuso orario della live: componente aggiunto in $D"

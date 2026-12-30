@@ -21,7 +21,7 @@ binary.packages
 build-run.log
 
 # --- varie ---
-local/
+/local/
 .DS_Store
 *.iso.part*
 

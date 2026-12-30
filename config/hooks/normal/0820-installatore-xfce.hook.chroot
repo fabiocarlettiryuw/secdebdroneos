@@ -1,0 +1,43 @@
+#!/bin/bash
+# Aspetto dell'installatore, XFCE come sessione predefinita, icona solo nella live.
+set -u
+ko() { echo "E: [SecDebDroneOS] $*"; exit 1; }
+CAL=/etc/calamares
+
+# --- installatore
+[ -f $CAL/branding/secdebdroneos/branding.desc ] || ko "branding dell'installatore mancante"
+sed -i 's/^branding:.*/branding: secdebdroneos/' $CAL/settings.conf
+grep -q '^branding: secdebdroneos' $CAL/settings.conf || ko "settings.conf non modificato"
+# il sistema installato occupa circa 16 GB: con i 15 di Debian la copia si fermerebbe a meta'
+sed -i -e 's/^\( *requiredStorage:\).*/\1    25/' -e 's/^\( *requiredRam:\).*/\1        2.0/' $CAL/modules/welcome.conf
+
+# --- icona: solo nella live, mai nella home degli utenti creati dall'installatore
+D=$(grep -l '^StartupWMClass=calamares' /usr/share/applications/*.desktop | head -n 1)
+[ -n "$D" ] || ko "lanciatore dell'installatore non trovato"
+sed -i 's/^Icon=.*/Icon=install-secdebdroneos/' "$D"
+rm -f /etc/skel/Desktop/*alamares*.desktop
+rmdir /etc/skel/Desktop 2>/dev/null || true
+L=/usr/lib/live/config; [ -d $L ] || L=/lib/live/config
+[ -d $L ] || ko "componenti di live-config non trovati"
+cat > $L/0074-secdebdroneos-icona <<SH
+#!/bin/sh
+for H in /home/*; do
+  [ -d "\$H" ] || continue
+  mkdir -p "\$H/Desktop"
+  cp -f "$D" "\$H/Desktop/" && chmod 0755 "\$H/Desktop/$(basename "$D")"
+  chown -R --reference="\$H" "\$H/Desktop"
+done
+echo -n " icona"
+SH
+chmod 0755 $L/0074-secdebdroneos-icona
+
+# --- XFCE predefinito, nella live e sul sistema installato
+[ -f /usr/share/xsessions/xfce.desktop ] || ko "sessione xfce non trovata"
+mkdir -p /etc/lightdm/lightdm.conf.d
+printf '[Seat:*]\nuser-session=xfce\n' > /etc/lightdm/lightdm.conf.d/50-secdebdroneos.conf
+# Calamares sceglie da solo il desktop e lo scrive in lightdm.conf, che vince su lightdm.conf.d
+DM=$CAL/modules/displaymanager.conf
+[ -f "$DM" ] || ko "displaymanager.conf non trovato"
+grep -q '^defaultDesktopEnvironment:' "$DM" || printf '\ndefaultDesktopEnvironment:\n    executable: "startxfce4"\n    desktopFile: "xfce"\n' >> "$DM"
+update-alternatives --set x-session-manager /usr/bin/startxfce4 || echo "W: x-session-manager non impostato"
+echo "I: [SecDebDroneOS] installatore personalizzato, XFCE predefinito"

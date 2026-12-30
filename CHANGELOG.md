@@ -2,6 +2,45 @@
 
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/).
 
+## [0.2.0] "Daedalus" — in uscita
+
+### Aggiunto
+
+- Analisi forense e recupero dati: suite `forensics-all`, Autopsy, Guymager, TestDisk, RegRipper e altri
+- Pentest: Metasploit (repository ufficiale Rapid7), dronesploit (PyPI), bettercap, zmap, pocsuite3, wifite, aircrack-ng, reaver
+- Web recon e OSINT: dirsearch, arjun, wfuzz, whatweb, parsero, assetfinder, recon-ng, sublist3r
+- Stress test: siege, slowhttptest, dhcpig, goldeneye
+- Windows e Active Directory: impacket, FreeRDP 3, rdesktop
+- Audit crittografico e SBOM: CryptoLyzer, Syft, Scapy
+- Wi-Fi e Bluetooth: mdk4, btscanner, ubertooth
+- SDR e radio: SDR++, SDRangel, inspectrum, multimon-ng, readsb
+- Radioamatore: fldigi, FreeDV, JS8Call, Dire Wolf, Pat, QLog, CQRLOG, Hamlib, Xastir, CHIRP
+- Tailscale, dal repository ufficiale del progetto, con il servizio disattivato
+- SSH con scambio di chiavi ibrido post-quantistico (ML-KEM), verificato durante la build
+- `apt-fast` per scaricare i pacchetti in parallelo, binwalk e crunch
+- Guide Debian libere nella cartella `Guide` e giochi da terminale
+- Voce memtest86+ nel menu di avvio UEFI
+
+### Cambiato
+
+- Base Debian testing al posto di Debian 13 "trixie"
+- Kernel PREEMPT_RT (realtime) per audio e SDR a bassa latenza
+- Immagine compressa in zstd, per un avvio più rapido
+- Menu di avvio UEFI ridisegnato e in italiano, anche sul sistema installato, nuovo sfondo Circuit e nuovo splash
+- Installatore Calamares con nome, logo e schermate di SecDebDroneOS
+- Spazio minimo richiesto dall'installatore portato a 25 GB
+- XFCE impostato come sessione predefinita del sistema installato
+
+### Corretto
+
+- L'icona di installazione restava sul desktop del sistema installato
+- ModemManager non interroga più flight controller e radio di telemetria sulle porte seriali
+- `sddo-check` mostra la versione di MAVProxy al posto di un avviso
+
+### Non incluso
+
+- radare2 ed ettercap, non installabili da Debian testing al momento della build
+
 ## [0.1.0] "Icarus" — 2026-12-14
 
 Prima versione pubblica.
