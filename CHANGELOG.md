@@ -35,7 +35,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/).
 
 - L'icona di installazione restava sul desktop del sistema installato
 - ModemManager non interroga più flight controller e radio di telemetria sulle porte seriali
-- `sddo-check` mostra la versione di MAVProxy al posto di un avviso
+- `sddo-check` non mostra più un avviso su ModemManager nella riga di MAVProxy
 
 ### Non incluso
 
