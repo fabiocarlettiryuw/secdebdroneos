@@ -101,7 +101,7 @@ Gli strumenti di sicurezza inclusi vanno usati su sistemi propri o su sistemi pe
 
 ## 💽 Installazione su disco
 
-Dal desktop della live apri **Installa SecDebDroneOS**. Servono almeno **25 GB** di spazio e 2 GB di RAM. Il sistema installato parte con XFCE.
+Dal desktop della live apri **Installa SecDebDroneOS**. Servono almeno **25 GB** di spazio su disco. Il sistema installato parte con XFCE.
 
 ## 🛠️ Build
 
@@ -114,3 +114,7 @@ Costruzione con `live-build` in container Docker. Vedi `config.env` per nome, ve
 ## 📄 Licenza
 
 GPL-3.0 — vedi [LICENSE](LICENSE).
+
+---
+
+Creata da **Fabio Carletti** aka *Ryuw*. *Read this page in [English](README.en.md).*

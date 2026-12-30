@@ -127,7 +127,7 @@ Use the included security tools only on your own systems, or on systems you have
 
 ## 💽 Installing to disk
 
-On the live desktop, open **Installa SecDebDroneOS**. You need at least **25 GB** of disk space and 2 GB of RAM. The installed system starts with XFCE.
+On the live desktop, open **Installa SecDebDroneOS**. You need at least **25 GB** of disk space. The installed system starts with XFCE.
 
 ## 🛠️ Build
 
