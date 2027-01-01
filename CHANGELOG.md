@@ -2,7 +2,7 @@
 
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/).
 
-## [0.2.0] "Daedalus" — in uscita
+## [0.2.0] "Daedalus" — 2027-01-01
 
 ### Aggiunto
 
