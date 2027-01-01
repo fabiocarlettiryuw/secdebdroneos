@@ -84,9 +84,6 @@ apt-fast · geany · mousepad · vim · GIMP · Audacity · VLC · mpv · MPlaye
 
 Un po' di svago da terminale (ASCII / ncurses), per staccare tra un log e l'altro: **pacman4console** (Pac-Man), **ninvaders** (Space Invaders), **vitetris** (Tetris) e **cmatrix** (effetto "pioggia" di Matrix).
 
-## ⏳ Note su Debian testing
-`radare2` ed `ettercap` sono rimasti **fuori** da questa release: durante il build non erano installabili da testing (transizione di dipendenze per radare2, rimozione da testing per ettercap). Verranno rivalutati per le release future.
-
 ## ⬇️ Download e ricostruzione dell'ISO
 
 L'immagine è pubblicata nella sezione **Releases**, suddivisa in più file da 400 MB. Per ricomporla:
