@@ -88,7 +88,10 @@ A little terminal entertainment (ASCII / ncurses) between one log and the next: 
 
 ## ⬇️ Downloading and reassembling the ISO
 
-The image is published under **Releases**, split into several 400 MB files. To put it back together:
+- **Whole ISO, ready to use:** download it from [SourceForge](https://sourceforge.net/projects/secdebdroneos/files/iso-0.2.0/)
+- **Split into 400 MB files:** under [Releases](https://github.com/fabiocarlettiryuw/secdebdroneos/releases/latest) on GitHub
+
+It is the same image. If you download the files from GitHub, put them back together with the first line; the second one verifies the ISO in both cases:
 
 ```bash
 cat secdebdroneos-0.2.0-amd64.iso.part* > secdebdroneos-0.2.0-amd64.iso

@@ -86,7 +86,10 @@ Un po' di svago da terminale (ASCII / ncurses), per staccare tra un log e l'altr
 
 ## ⬇️ Download e ricostruzione dell'ISO
 
-L'immagine è pubblicata nella sezione **Releases**, suddivisa in più file da 400 MB. Per ricomporla:
+- **ISO intera, pronta da usare:** scaricala da [SourceForge](https://sourceforge.net/projects/secdebdroneos/files/iso-0.2.0/)
+- **In più file da 400 MB:** sono nella sezione [Releases](https://github.com/fabiocarlettiryuw/secdebdroneos/releases/latest) di GitHub
+
+L'immagine è la stessa. Se scarichi i file da GitHub, ricomponili con la prima riga; la seconda verifica l'ISO in entrambi i casi:
 
 ```bash
 cat secdebdroneos-0.2.0-amd64.iso.part* > secdebdroneos-0.2.0-amd64.iso
