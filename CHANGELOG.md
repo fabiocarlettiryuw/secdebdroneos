@@ -6,15 +6,20 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/).
 
 ### Aggiunto
 
-- Analisi forense e recupero dati: suite `forensics-all`, Autopsy, Guymager, TestDisk, RegRipper e altri
-- Pentest: Metasploit (repository ufficiale Rapid7), dronesploit (PyPI), bettercap, zmap, pocsuite3, wifite, aircrack-ng, reaver
-- Web recon e OSINT: dirsearch, arjun, wfuzz, whatweb, parsero, assetfinder, recon-ng, sublist3r
+- Analisi forense e recupero dati: suite `forensics-all`, Autopsy, Plaso, Guymager, TestDisk, RegRipper, usbrip e altri
+- Pentest: Metasploit (repository ufficiale Rapid7), dronesploit (PyPI), bettercap, zmap, masscan, pocsuite3, ffuf, gobuster, testssl.sh, SploitScan
+- Password e hash: John the Ripper, hashcat, Medusa, Ncrack, ophcrack, hashID, CeWL, maskprocessor
+- Hardening e anti-malware: Lynis, ClamAV, YARA, chkrootkit, ufw
+- Web recon e OSINT: dirsearch, arjun, wfuzz, whatweb, parsero, assetfinder, recon-ng, sublist3r, dnsrecon, altdns, sherlock
 - Stress test: siege, slowhttptest, dhcpig, goldeneye
-- Windows e Active Directory: impacket, FreeRDP 3, rdesktop
+- Windows e Active Directory: impacket, smbmap, ldapdomaindump, FreeRDP 3, rdesktop
 - Audit crittografico e SBOM: CryptoLyzer, Syft, Scapy
-- Wi-Fi e Bluetooth: mdk4, btscanner, ubertooth
+- Wi-Fi e Bluetooth: wifite, aircrack-ng, reaver, mdk4, btscanner, ubertooth
+- RFID e smart card: mfoc, mfcuk, GPShell
+- Steganografia: steghide, stegseek, stegsnow
 - SDR e radio: SDR++, SDRangel, inspectrum, multimon-ng, readsb
 - Radioamatore: fldigi, FreeDV, JS8Call, Dire Wolf, Pat, QLog, CQRLOG, Hamlib, Xastir, CHIRP
+- Monitoraggio del sistema: btop, atop, nmon, glances, s-tui, iftop, iotop, ncdu
 - Tailscale, dal repository ufficiale del progetto, con il servizio disattivato
 - SSH con scambio di chiavi ibrido post-quantistico (ML-KEM), verificato durante la build
 - `apt-fast` per scaricare i pacchetti in parallelo, binwalk e crunch

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" alt="SecDebDroneOS" width="100%">
+  <img src="docs/banner-en.png" alt="SecDebDroneOS" width="100%">
 </p>
 
 # SecDebDroneOS
@@ -14,87 +14,80 @@ SecDebDroneOS set out to be a **reference point** for people working on security
 
 ## 🆕 What's new in 0.2.0 "Daedalus"
 
-Release 0.2.0 is built on **Debian testing** (0.1.0 was on Debian stable), to assess adopting it in future releases and to ship more recent tooling. It adds a substantial arsenal for digital forensics, data recovery and hardening, plus web recon and OSINT, Windows / Active Directory, stress testing, crypto auditing and Bluetooth.
+Built on **Debian testing** (0.1.0 was on Debian stable).
+
+- **Digital forensics and data recovery:** the whole `forensics-all` suite, with Autopsy, Plaso, Guymager and TestDisk
+- **Pentest:** **Metasploit** (official Rapid7 repository), **dronesploit** (PyPI), bettercap, zmap, pocsuite3
+- **Web recon and OSINT, Windows / Active Directory, stress testing, crypto audit and SBOM**
+- **Radio:** SDR++, SDRangel and a ham radio collection, from fldigi to CHIRP
+- **Wi-Fi, Bluetooth, RFID**, plus password and hash tools
+- **Remote access:** SSH with post-quantum key exchange and **Tailscale** (official repository), both switched off until you enable them
+- **PREEMPT_RT kernel** (realtime) for low-latency audio and SDR
+- **Look and feel:** *Circuit* wallpaper, 2027 splash, UEFI boot menu (in Italian) and a branded installer
+
+The full list of changes is in the [CHANGELOG](CHANGELOG.md) (in Italian).
+
+## 🧰 Included software
+
+> A selection of the main tools, checked against the published ISO. The full list of 3,034 apt packages is in [`docs/pacchetti-0.2.0.txt`](docs/pacchetti-0.2.0.txt). The `forensics-all` metapackage brings in Debian's entire official forensics suite, only partly listed here.
+
+### 🚁 Drones / UAV
+QGroundControl · MAVProxy · pymavlink · **dronesploit** · dronecan · pyulog (PX4/ULog logs) · stlink-tools · OpenOCD · dfu-util · can-utils · i2c-tools · minicom · picocom · gpsd · gpsbabel · gpscorrelate · GDAL · Viking
+
+### 🛰️ SDR / radio
+GNU Radio (+ Companion) · SDR++ · SDRangel · HackRF · rtl-sdr · rtl-433 · bladeRF · SoapySDR · inspectrum · multimon-ng · readsb (ADS-B)
+
+### 📻 Ham radio
+fldigi · FreeDV · JS8Call · Dire Wolf · Pat (Winlink) · QLog · CQRLOG · Hamlib (rigctl) · Xastir (APRS) · CHIRP (transceiver programming) · gpredict (satellites) · VOACAP (HF propagation)
 
 ### 🔬 Digital forensics and data recovery
-- **forensics-all** — metapackage with Debian's official forensics suite
-- **sleuthkit** — file system and disk image analysis (CLI)
-- **autopsy** — graphical forensics interface on top of The Sleuth Kit
-- **guymager** — forensic acquisition of disk images (dd / EWF)
-- **foremost**, **scalpel** — file carving to recover files from images
-- **testdisk** — partition and deleted file recovery (includes PhotoRec)
-- **ext3grep** — file recovery from ext3 file systems
-- **ddrescueview**, **ddrutility** — support and visualisation for damaged disk recovery
-- **safecopy** — copying data from faulty media
-- **fatcat** — low-level analysis of FAT file systems
-- **time-decode** — decoding timestamps across different formats
-- **hexcompare** — hexadecimal file comparison
+The Sleuth Kit · Autopsy · **Plaso** (timeline) · Guymager · xmount · ewf-tools · afflib-tools · dc3dd · foremost · scalpel · magicrescue · recoverjpeg · TestDisk · PhotoRec · extundelete · ext4magic · ext3grep · fatcat · scrounge-ntfs · ddrescueview · ddrutility · safecopy · recoverdm · myrescue · RegRipper · reglookup · winregfs · creddump7 · GrokEVT · usbrip (USB history) · pff-tools · undbx · pasco · galleta · vinetto · rifiuti2 · readpe · missidentify · aeskeyfind · rsakeyfind · aesfix · memdump · mac-robber · chaosreader · hashdeep · hashrat · ssdeep · ExifTool · exifprobe · time-decode · hexcompare · dislocker (BitLocker volumes)
 
 ### 🛡️ Anti-malware and hardening
-- **clamav** — open source antivirus
-- **chkrootkit** — rootkit detection
-- **unhide** — finding hidden processes and ports
-- **apparmor** — Mandatory Access Control to confine processes
-- **ufw** — simplified firewall
-- **secure-delete** — secure wiping of files and free space
-- **bleachbit** — system cleaning and trace removal
+ClamAV · YARA · chkrootkit · rkhunter · unhide · **Lynis** · AppArmor · ufw · secure-delete · wipe · BleachBit
 
-### 🌐 Web and pentesting
-- **ffuf** — fast web fuzzing (directories, parameters, vhosts)
-- **gobuster** — brute forcing of directories, DNS and vhosts
-- **fcrackzip** — cracking password-protected ZIP archives
-- **sslsplit** — interception and analysis of SSL/TLS connections
+### 🌐 Network, web and pentest
+**Metasploit Framework** · Nmap (+ ncat) · masscan · zmap · pnscan · nbtscan · ike-scan (IPsec VPNs) · braa (SNMP) · Wireshark / tshark · tcpdump · tcpick · ngrep · dsniff · bettercap · sslsplit · ssldump · testssl.sh · sqlmap · ffuf · gobuster · dirb · wfuzz · doona · pocsuite3 · SploitScan (CVE) · Pompem · graudit (code auditing) · binwalk
+
+### 🔑 Passwords and hashes
+John the Ripper · hashcat · Hydra · Medusa · Ncrack · brutespray · hashID · ophcrack · samdump2 · CeWL · crunch · maskprocessor · statsprocessor · bruteforce-luks · bruteforce-wallet · bruteforce-salted-openssl · sucrack · cisco7crack · rephrase
 
 ### 🔎 Web recon and OSINT
-- **dirsearch**, **arjun** — directory and parameter discovery
-- **whatweb** — web technology fingerprinting
-- **assetfinder**, **sublist3r** — subdomain enumeration
-- **recon-ng** — OSINT reconnaissance framework
-- **parsero** — robots.txt auditing
+recon-ng · dirsearch · arjun · whatweb · parsero · assetfinder · sublist3r · dnsrecon · altdns · paramspider · waymore · sherlock · exiflooter
 
 ### 💥 Stress testing / DoS
-- **siege**, **slowhttptest**, **goldeneye** — HTTP load and DoS testing
-- **dhcpig** — DHCP exhaustion testing
+siege · slowhttptest · dhcpig · goldeneye
 
 ### 🪟 Windows / Active Directory / RDP
-- **impacket** — toolkit for Windows / AD network protocols
-- **rdesktop**, **xfreerdp3** — RDP clients
+impacket · ldapdomaindump · polenum · smbmap · rdesktop · xfreerdp3 (FreeRDP 3)
 
 ### 🔐 Crypto audit and SBOM
-- **cryptolyzer** — analyser for TLS, SSH, DNSSEC and IKE settings
-- **syft** — software bill of materials (SBOM) generator
-- **scapy** — packet crafting and manipulation
+CryptoLyzer (TLS/SSH/DNSSEC/IKE) · Syft (SBOM) · Scapy (packet crafting)
 
 ### 🔒 Remote access and VPN
-- **openssh-server** — with post-quantum key exchange (ML-KEM), installed but switched off, enable it with `sddo-ssh-enable`
-- **tailscale** — from the project's official repository, installed but switched off, enable it with `sudo systemctl enable --now tailscaled`, then `sudo tailscale up`
+OpenSSH with post-quantum key exchange (ML-KEM) · **Tailscale** — installed but **switched off**: enable SSH with `sddo-ssh-enable`, Tailscale with `sudo systemctl enable --now tailscaled`, then `sudo tailscale up`.
 
-### 📡 Bluetooth
-- **btscanner** — Bluetooth device discovery
-- **ubertooth** — tools for the Ubertooth One BLE sniffer
+### 📶 Wi-Fi
+wifite · aircrack-ng · reaver · bully · hcxtools · hcxdumptool · hcxkeys · cowpatty · pixiewps · mdk3 · mdk4
 
-### 🧰 Utilities and desktop
-- **binwalk** — firmware analysis, **crunch** — wordlist generator
-- **apt-fast**, **gimp**, **chromium**, **filezilla**, **mplayer**, **unrar-free**, **xarchiver**, **python3**
+### 📡 Bluetooth, RFID and smart cards
+btscanner · ubertooth (Ubertooth One) · mfoc (MIFARE Classic) · mfcuk (MIFARE Classic) · GPShell
 
-### ⏳ Coming
-- **radare2** (reverse engineering): currently not installable on Debian testing because of a dependency transition. It is included on a *best-effort* basis and will return automatically as soon as testing restores it.
+### 🧩 Steganography and encrypted archives
+steghide · stegseek · stegcracker · stegsnow · snowdrop · fcrackzip · ccrypt
 
-### 🎨 Experience
-- New **Circuit** wallpaper (a quadcopter on a printed circuit board)
-- New boot splash with the distribution name and the year **2027**
-- Redesigned UEFI boot menu (in Italian), also on the installed system, and a branded graphical installer
-- On opening a terminal: the output of `uname -a`, followed by the greeting *"Padrone, sono al tuo servizio."* and the drone ASCII logo
+### 📊 System monitoring
+btop · htop · atop · nmon · glances · s-tui · iftop · iotop · ncdu · smartmontools · inxi
 
-## 🧩 Already there since 0.1.0 "Icarus"
-- **wireshark** — network traffic analysis
-- **gnuradio** + **hackrf** — SDR for radio signal analysis
-- **sqlmap** — SQL injection testing
-- **hydra** — credential brute forcing
-- **tcpdump** — packet capture
-- **lynis** — system security auditing
-- **QGroundControl** and **MAVLink** tools — drone and UAV control and analysis
-- Italian language, timezone (Europe/Rome) and keyboard layout
+### 🖥️ Utilities and desktop
+apt-fast · geany · mousepad · vim · GIMP · Audacity · VLC · mpv · MPlayer · FFmpeg · LibreOffice · Firefox ESR · Chromium · FileZilla · Transmission · uGet · aria2 · GParted · Mintstick (USB stick writer) · cryptsetup · stunnel · memtest86+ · xarchiver · unrar-free
+
+## 🎮 Fun
+
+A little terminal entertainment (ASCII / ncurses) between one log and the next: **pacman4console** (Pac-Man), **ninvaders** (Space Invaders), **vitetris** (Tetris) and **cmatrix** (the Matrix "rain" effect).
+
+## ⏳ Notes on Debian testing
+`radare2` and `ettercap` were left **out** of this release: at build time they could not be installed from testing (a dependency transition for radare2, removal from testing for ettercap). They will be reconsidered for future releases.
 
 ## ⬇️ Downloading and reassembling the ISO
 

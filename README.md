@@ -12,38 +12,52 @@ SecDebDroneOS nasce per essere un **punto di riferimento** per chi lavora sulla 
 
 ## 🆕 Novità della 0.2.0 "Daedalus"
 
-Costruita su **Debian testing** (la 0.1.0 era su Debian stable). Rispetto alla prima versione aggiunge un arsenale forense e di recupero dati, strumenti Wi-Fi, e — come eccezioni mirate — **Metasploit** (repo ufficiale Rapid7), **dronesploit** (PyPI) e **Tailscale** (repo ufficiale del progetto). Nuovo sfondo *Circuit*, splash di avvio con anno **2027**, e `uname -a` prima del saluto in terminale. Menu di avvio UEFI in italiano e installatore con grafica propria. Kernel **PREEMPT_RT** (realtime) per audio e SDR a bassa latenza. Amplia inoltre la parte offensiva e di analisi con strumenti di **web recon e OSINT**, **Windows / Active Directory / RDP**, **stress test / DoS**, **audit crittografico e SBOM** e **Bluetooth**.
+Costruita su **Debian testing** (la 0.1.0 era su Debian stable).
+
+- **Forense e recupero dati:** l'intera suite `forensics-all`, con Autopsy, Plaso, Guymager e TestDisk
+- **Pentest:** **Metasploit** (repository ufficiale Rapid7), **dronesploit** (PyPI), bettercap, zmap, pocsuite3
+- **Web recon e OSINT, Windows / Active Directory, stress test, audit crittografico e SBOM**
+- **Radio:** SDR++, SDRangel e una raccolta per radioamatori, da fldigi a CHIRP
+- **Wi-Fi, Bluetooth, RFID** e strumenti per password e hash
+- **Accesso remoto:** SSH con scambio di chiavi post-quantistico e **Tailscale** (repository ufficiale), entrambi spenti finché non li accendi
+- **Kernel PREEMPT_RT** (realtime) per audio e SDR a bassa latenza
+- **Grafica:** sfondo *Circuit*, splash 2027, menu di avvio UEFI in italiano e installatore con grafica propria
+
+L'elenco completo delle modifiche è nel [CHANGELOG](CHANGELOG.md).
 
 ## 🧰 Programmi inclusi
 
-> Selezione dei principali strumenti. La lista completa dei pacchetti apt è in [`docs/pacchetti-0.2.0.txt`](docs/pacchetti-0.2.0.txt). Il metapacchetto `forensics-all` porta con sé l'intera suite forense ufficiale Debian, qui solo in parte elencata.
+> Selezione dei principali strumenti, verificata sulla ISO pubblicata. La lista completa dei 3.034 pacchetti apt è in [`docs/pacchetti-0.2.0.txt`](docs/pacchetti-0.2.0.txt). Il metapacchetto `forensics-all` porta con sé l'intera suite forense ufficiale Debian, qui solo in parte elencata.
 
 ### 🚁 Droni / UAV
-QGroundControl · MAVProxy · pymavlink · **dronesploit** · dronecan · pyulog (log PX4/ULog) · gpredict · stlink-tools · openocd · dfu-util · gpsd · gpsbabel · gpscorrelate · viking
+QGroundControl · MAVProxy · pymavlink · **dronesploit** · dronecan · pyulog (log PX4/ULog) · stlink-tools · OpenOCD · dfu-util · can-utils · i2c-tools · minicom · picocom · gpsd · gpsbabel · gpscorrelate · GDAL · Viking
 
 ### 🛰️ SDR / radio
 GNU Radio (+ Companion) · SDR++ · SDRangel · HackRF · rtl-sdr · rtl-433 · bladeRF · SoapySDR · inspectrum · multimon-ng · readsb (ADS-B)
 
 ### 📻 Radioamatore
-fldigi · FreeDV · JS8Call · Dire Wolf · Pat (Winlink) · QLog · CQRLOG · Hamlib (rigctl) · Xastir (APRS) · CHIRP (programmazione ricetrasmettitori)
+fldigi · FreeDV · JS8Call · Dire Wolf · Pat (Winlink) · QLog · CQRLOG · Hamlib (rigctl) · Xastir (APRS) · CHIRP (programmazione ricetrasmettitori) · gpredict (satelliti) · VOACAP (propagazione HF)
 
 ### 🔬 Analisi forense e recupero dati
-The Sleuth Kit · Autopsy · Guymager · ewf-tools · afflib-tools · dc3dd · foremost · scalpel · magicrescue · recoverjpeg · TestDisk · PhotoRec · extundelete · ext4magic · ext3grep · ddrescueview · ddrutility · safecopy · myrescue · RegRipper · reglookup · pff-tools · pasco · vinetto · rifiuti2 · aeskeyfind · aesfix · memdump · hashdeep · ssdeep · time-decode · hexcompare · dislocker (volumi BitLocker)
+The Sleuth Kit · Autopsy · **Plaso** (timeline) · Guymager · xmount · ewf-tools · afflib-tools · dc3dd · foremost · scalpel · magicrescue · recoverjpeg · TestDisk · PhotoRec · extundelete · ext4magic · ext3grep · fatcat · scrounge-ntfs · ddrescueview · ddrutility · safecopy · recoverdm · myrescue · RegRipper · reglookup · winregfs · creddump7 · GrokEVT · usbrip (cronologia USB) · pff-tools · undbx · pasco · galleta · vinetto · rifiuti2 · readpe · missidentify · aeskeyfind · rsakeyfind · aesfix · memdump · mac-robber · chaosreader · hashdeep · hashrat · ssdeep · ExifTool · exifprobe · time-decode · hexcompare · dislocker (volumi BitLocker)
 
 ### 🛡️ Anti-malware e hardening
-ClamAV · chkrootkit · rkhunter · unhide · YARA · AppArmor · ufw · secure-delete · BleachBit
+ClamAV · YARA · chkrootkit · rkhunter · unhide · **Lynis** · AppArmor · ufw · secure-delete · wipe · BleachBit
 
 ### 🌐 Rete, web e pentest
-**Metasploit Framework** · Nmap (+ ncat) · masscan · Wireshark / tshark · tcpdump · ngrep · dsniff · sqlmap · ffuf · gobuster · dirb · wfuzz · Hydra · Medusa · Ncrack · brutespray · John the Ripper · hashcat · fcrackzip · sslsplit · ssldump · testssl.sh · smbmap · impacket · polenum · ldapdomaindump · sherlock · exiftool · binwalk · crunch · paramspider · waymore · zmap · bettercap · pocsuite3
+**Metasploit Framework** · Nmap (+ ncat) · masscan · zmap · pnscan · nbtscan · ike-scan (VPN IPsec) · braa (SNMP) · Wireshark / tshark · tcpdump · tcpick · ngrep · dsniff · bettercap · sslsplit · ssldump · testssl.sh · sqlmap · ffuf · gobuster · dirb · wfuzz · doona · pocsuite3 · SploitScan (CVE) · Pompem · graudit (audit del codice) · binwalk
+
+### 🔑 Password e hash
+John the Ripper · hashcat · Hydra · Medusa · Ncrack · brutespray · hashID · ophcrack · samdump2 · CeWL · crunch · maskprocessor · statsprocessor · bruteforce-luks · bruteforce-wallet · bruteforce-salted-openssl · sucrack · cisco7crack · rephrase
 
 ### 🔎 Web recon e OSINT
-dirsearch · arjun · whatweb · parsero · assetfinder · recon-ng · sublist3r
+recon-ng · dirsearch · arjun · whatweb · parsero · assetfinder · sublist3r · dnsrecon · altdns · paramspider · waymore · sherlock · exiflooter
 
 ### 💥 Stress test / DoS
 siege · slowhttptest · dhcpig · goldeneye
 
 ### 🪟 Windows / Active Directory / RDP
-impacket · rdesktop · xfreerdp3 (FreeRDP 3)
+impacket · ldapdomaindump · polenum · smbmap · rdesktop · xfreerdp3 (FreeRDP 3)
 
 ### 🔐 Audit crittografico e SBOM
 CryptoLyzer (TLS/SSH/DNSSEC/IKE) · Syft (SBOM) · Scapy (manipolazione pacchetti)
@@ -52,16 +66,19 @@ CryptoLyzer (TLS/SSH/DNSSEC/IKE) · Syft (SBOM) · Scapy (manipolazione pacchett
 OpenSSH con scambio di chiavi post-quantistico (ML-KEM) · **Tailscale** — installati ma **spenti**: SSH si attiva con `sddo-ssh-enable`, Tailscale con `sudo systemctl enable --now tailscaled` e poi `sudo tailscale up`.
 
 ### 📶 Wi-Fi
-wifite · aircrack-ng · reaver · bully · hcxtools · hcxdumptool · cowpatty · pixiewps · mdk4
+wifite · aircrack-ng · reaver · bully · hcxtools · hcxdumptool · hcxkeys · cowpatty · pixiewps · mdk3 · mdk4
 
-### 📡 Bluetooth
-btscanner · ubertooth (Ubertooth One)
+### 📡 Bluetooth, RFID e smart card
+btscanner · ubertooth (Ubertooth One) · mfoc (MIFARE Classic) · mfcuk (MIFARE Classic) · GPShell
 
-### 🧩 Steganografia e crack archivi
-steghide · stegseek · stegcracker · fcrackzip
+### 🧩 Steganografia e archivi cifrati
+steghide · stegseek · stegcracker · stegsnow · snowdrop · fcrackzip · ccrypt
+
+### 📊 Monitoraggio del sistema
+btop · htop · atop · nmon · glances · s-tui · iftop · iotop · ncdu · smartmontools · inxi
 
 ### 🖥️ Utility e desktop
-apt-fast · geany · mousepad · vim · GIMP · Chromium · Firefox ESR · FileZilla · VLC · mpv · LibreOffice · cryptsetup · GParted · xarchiver · unrar-free
+apt-fast · geany · mousepad · vim · GIMP · Audacity · VLC · mpv · MPlayer · FFmpeg · LibreOffice · Firefox ESR · Chromium · FileZilla · Transmission · uGet · aria2 · GParted · Mintstick (scrittura chiavette) · cryptsetup · stunnel · memtest86+ · xarchiver · unrar-free
 
 ## 🎮 Fun
 
