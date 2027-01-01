@@ -10,6 +10,13 @@
 
 SecDebDroneOS nasce per essere un **punto di riferimento** per chi lavora sulla sicurezza nel mondo UAV. I droni stanno prendendo sempre più piede — logistica, monitoraggio, ispezione industriale, agricoltura, difesa — ma **oggi non esiste una raccolta organica di strumenti** pensata per analizzarne, testarne e metterne in sicurezza l'ecosistema. Questa distribuzione riunisce, in un unico ambiente live pronto all'uso, gli strumenti di sicurezza, analisi forense, radio (SDR) e controllo UAV che normalmente andrebbero cercati, installati e configurati uno a uno.
 
+## 🖼️ Schermate
+
+<p align="center">
+  <a href="docs/schermata-menu.png"><img src="docs/schermata-menu.png" alt="Desktop XFCE con il menu Radiantismo aperto" width="49%"></a>
+  <a href="docs/schermata-sddo-check.png"><img src="docs/schermata-sddo-check.png" alt="Terminale con il risultato di sddo-check" width="49%"></a>
+</p>
+
 ## 🆕 Novità della 0.2.0 "Daedalus"
 
 Costruita su **Debian testing** (la 0.1.0 era su Debian stable).

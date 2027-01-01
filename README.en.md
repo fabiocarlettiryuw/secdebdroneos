@@ -12,6 +12,13 @@
 
 SecDebDroneOS set out to be a **reference point** for people working on security in the UAV world. Drones keep gaining ground — logistics, monitoring, industrial inspection, agriculture, defence — yet **there is still no organic collection of tools** meant to analyse, test and secure their ecosystem. This distribution brings together, in a single live environment ready to use, the security, digital forensics, software-defined radio (SDR) and UAV control tools that would otherwise have to be hunted down, installed and configured one by one.
 
+## 🖼️ Screenshots
+
+<p align="center">
+  <a href="docs/schermata-menu.png"><img src="docs/schermata-menu.png" alt="XFCE desktop with the ham radio menu open" width="49%"></a>
+  <a href="docs/schermata-sddo-check.png"><img src="docs/schermata-sddo-check.png" alt="Terminal showing the sddo-check output" width="49%"></a>
+</p>
+
 ## 🆕 What's new in 0.2.0 "Daedalus"
 
 Built on **Debian testing** (0.1.0 was on Debian stable).
